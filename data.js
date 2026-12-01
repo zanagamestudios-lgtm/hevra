@@ -7,7 +7,7 @@
   const REPO = "zanagamestudios-lgtm/hevra";   // yayın deposu
   const BRANCH = "main";
   const DRAFT_KEY = "hevra-taslak";
-  const ASSET_V = "4";
+  const ASSET_V = "5";
 
   const DEFAULTS = {
     version: 1,
