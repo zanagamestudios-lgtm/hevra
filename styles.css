@@ -556,3 +556,8 @@ h2 { line-height: 1.08; }
   .wk.has-img::before { background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, 1) 40%, rgba(243, 234, 218, .9) 58%, rgba(243, 234, 218, .68) 100%); }
   .wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 40%, rgba(91, 5, 7, .9) 58%, rgba(91, 5, 7, .68) 100%); }
 }
+
+/* Yapımcı imzası */
+.foot-in .credit { font-size: .82rem; color: rgba(251, 247, 239, .5); }
+.foot-in .credit span, .foot-in .credit a { color: var(--gold-soft); text-decoration: none; }
+.foot-in .credit a:hover { text-decoration: underline; text-underline-offset: 3px; }
