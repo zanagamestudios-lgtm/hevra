@@ -3,17 +3,17 @@
 // [ad, birim (boş bırakılabilir), fiyat ₺]
 // ─────────────────────────────────────────────────────────────
 const PRODUCTS = [
-  { group: "Salça ve nar ekşisi", items: [
+  { group: "Salça ve nar ekşisi", img: "salca", items: [
     ["Domates salçası", "", 350],
     ["Biber salçası, acı", "", 500],
     ["Biber salçası, tatlı", "", 500],
     ["Nar ekşisi", "", 850],
   ] },
-  { group: "Baharat", items: [
+  { group: "Baharat", img: "baharat", items: [
     ["Sumak", "", 500],
     ["İsot", "", 850],
   ] },
-  { group: "Kurutmalık", items: [
+  { group: "Kurutmalık", img: "kurutmalik", items: [
     ["Kızartmalık patlıcan", "kg", 650],
     ["Kızartmalık biber", "kg", 1000],
     ["Domates kurusu", "kg", 500],
@@ -22,13 +22,17 @@ const PRODUCTS = [
     ["Dolmalık patlıcan", "ip", 300],
     ["Dolmalık kabak", "", 350],
   ] },
-  { group: "Turşu", items: [
+  { group: "Reçel", img: "recel", items: [
+    ["Portakal reçeli", "", 200],
+    ["Kabak reçeli", "", 450],
+  ] },
+  { group: "Turşu", img: "tursu", items: [
     ["Karışık turşu", "küçük bidon", 100],
     ["Karışık turşu", "5 kg bidon", 500],
     ["Mor lahana turşusu", "küçük bidon", 100],
     ["Mor lahana turşusu", "5 kg bidon", 500],
   ] },
-  { group: "Kahve", items: [
+  { group: "Kahve", img: "kahve", items: [
     ["Menengiç kahvesi", "kavanoz", 550],
   ] },
 ];
@@ -64,6 +68,18 @@ const basketWa = document.getElementById("basketWa");
 const lira = (v) => `${v.toLocaleString("tr-TR")} ₺`;
 const cart = new Map(); // satır → adet
 
+const basketList = document.getElementById("basketList");
+const basketToggle = document.getElementById("basketToggle");
+function openBasket(open) {
+  basketList.hidden = !open;
+  basketToggle.setAttribute("aria-expanded", String(open));
+}
+basketToggle.addEventListener("click", () => { if (!basketToggle.disabled) openBasket(basketList.hidden); });
+
+function qtyBtn(label, text, fn) {
+  const b = el("button", null, text); b.type = "button"; b.setAttribute("aria-label", label); b.addEventListener("click", fn); return b;
+}
+
 function updateBasket() {
   const lines = [...cart.entries()].filter(([, q]) => q > 0);
   if (!lines.length) {
@@ -71,22 +87,48 @@ function updateBasket() {
     basketCount.textContent = "Ürünlerin yanındaki + ile ekleyin.";
     basketWa.setAttribute("aria-disabled", "true");
     basketWa.href = `https://wa.me/${PHONE}`;
+    basketToggle.disabled = true;
+    basketList.replaceChildren();
+    openBasket(false);
     return;
   }
   const total = lines.reduce((s, [p, q]) => s + p.price * q, 0);
   basketTotal.textContent = `Toplam ${lira(total)}`;
-  basketCount.textContent = `${lines.length} çeşit ürün seçtiniz. Teslimatı mesajda konuşuruz.`;
+  basketCount.textContent = `${lines.length} çeşit ürün. Düzenlemek için dokunun.`;
+  basketToggle.disabled = false;
   basketWa.removeAttribute("aria-disabled");
   basketWa.href = wa(
     "Merhaba Hevra, sipariş vermek istiyorum:\n" +
     lines.map(([p, q]) => `• ${q} × ${p.name}${p.unit ? ` (${p.unit})` : ""}: ${lira(p.price * q)}`).join("\n") +
     `\nToplam: ${lira(total)}`
   );
+
+  // Sepet içeriği: ekle, çıkar, sil, boşalt
+  const rows = lines.map(([p, q]) => {
+    const row = el("div", "bl");
+    const name = el("span", "bl-name"); name.append(el("b", null, p.name)); if (p.unit) name.append(el("small", null, p.unit));
+    const qty = el("span", "bl-qty");
+    qty.append(qtyBtn(`${p.name} azalt`, "−", () => p.set(q - 1)), el("output", null, String(q)), qtyBtn(`${p.name} ekle`, "+", () => p.set(Math.min(99, q + 1))));
+    const del = qtyBtn(`${p.name} sepetten çıkar`, "×", () => p.set(0)); del.className = "bl-del";
+    row.append(name, qty, el("span", "bl-sum", lira(p.price * q)), del);
+    return row;
+  });
+  const foot = el("div", "bl-foot");
+  const clear = el("button", "bl-clear", "Sepeti boşalt"); clear.type = "button";
+  clear.addEventListener("click", () => { lines.forEach(([p]) => p.set(0)); });
+  const close = el("button", "bl-close", "Kapat"); close.type = "button";
+  close.addEventListener("click", () => openBasket(false));
+  foot.append(clear, close);
+  basketList.replaceChildren(...rows, foot);
 }
 
 PRODUCTS.forEach((g) => {
   const shelf = el("section", "shelf");
-  shelf.append(el("h3", null, g.group));
+  const head = el("div", "shelf-head");
+  const im = el("img"); im.src = `assets/urun/${g.img}.jpg`; im.alt = ""; im.loading = "lazy"; im.width = 1152; im.height = 648;
+  im.addEventListener("error", () => { im.remove(); head.classList.add("no-img"); });
+  head.append(im, el("h3", null, g.group));
+  shelf.append(head);
   const ul = el("ul");
   g.items.forEach(([name, unit, price]) => {
     const p = { name, unit, price };
@@ -100,6 +142,7 @@ PRODUCTS.forEach((g) => {
       li.classList.toggle("on", q > 0);
       updateBasket();
     };
+    p.set = set;
     li.querySelector(".q-plus").setAttribute("aria-label", `${name} ekle`);
     li.querySelector(".q-minus").setAttribute("aria-label", `${name} azalt`);
     li.querySelector(".q-plus").addEventListener("click", () => set(Math.min(99, (cart.get(p) || 0) + 1)));

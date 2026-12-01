@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hevra Kadın Kooperatifi · Urfa'dan kadın emeği ürünler</title>
-  <meta name="description" content="Urfa'da kadınların kurduğu Hevra kooperatifinden salça, isot, sumak, nar ekşisi, kurutmalık, turşu ve menengiç kahvesi. WhatsApp'tan sipariş: 0555 754 03 63">
+  <meta name="description" content="Hevra, Urfa'da kadınların ürettiğini görünür kılan bir kadın kooperatifi. Salça, isot, sumak, nar ekşisi, kurutmalık, turşu, reçel ve menengiç kahvesi. WhatsApp'tan sipariş: 0555 754 03 63">
   <meta property="og:title" content="Hevra Kadın Kooperatifi · Urfa'dan kadın emeği ürünler">
   <meta property="og:description" content="Salça, isot, kurutmalık, turşu. Hepsi kadın emeği.">
   <meta property="og:image" content="assets/logo-hevra.png">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=22">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,7 +70,7 @@
       <div class="wrap hero-in">
         <p class="hello"><span class="motif" aria-hidden="true"></span><span lang="ku">Bi xêr hatin</span></p>
         <h1><span lang="ku">Hevra,</span><span>birlikte demek.</span></h1>
-        <p class="lead">Urfa'da kadınların kurduğu bir kooperatifiz. Salçayı biz kaynatıyoruz, isotu biz dövüyoruz, biberi biz kurutuyoruz. Ne satıyorsak bizim elimizden çıktı.</p>
+        <p class="lead">Urfa'da kadınların evinde, mutfağında, damında ürettiğini bir araya getiriyoruz. Salçası, isotu, kurutmalığı, turşusu. Aldığınız her kavanoz bir kadının kazancı.</p>
         <div class="actions">
           <a class="btn btn-gold" href="#urunler">Ürünlere bakın</a>
           <a class="btn btn-ghost" href="#hikaye">Biz kimiz?</a>
@@ -88,7 +88,7 @@
       <div class="wrap">
         <div class="shop-head">
           <h2>Kilerimizden</h2>
-          <p class="sub">Hepsi kadın emeği, hepsi bu toprağın ürünü. İstediğinizi seçin, WhatsApp'tan yazın, hazırlayalım.</p>
+          <p class="sub">Hepsini buranın kadınları yaptı. İstediğinizi seçin, WhatsApp'tan yazın, hazırlayalım.</p>
         </div>
         <div class="shelves" id="shelves"></div>
         <template id="itemTpl">
@@ -103,8 +103,11 @@
           </li>
         </template>
         <div class="basket" id="basket">
-          <p class="basket-sum"><b id="basketTotal">Sepetiniz boş</b><small id="basketCount">Ürünlerin yanındaki + ile ekleyin.</small></p>
-          <a class="btn btn-wa" id="basketWa" href="https://wa.me/905557540363" target="_blank" rel="noopener" aria-disabled="true"><svg class="ic"><use href="#i-wa"/></svg>Siparişi gönder</a>
+          <div class="basket-list" id="basketList" hidden></div>
+          <div class="basket-bar">
+            <button type="button" class="basket-sum" id="basketToggle" aria-expanded="false" aria-controls="basketList"><b id="basketTotal">Sepetiniz boş</b><small id="basketCount">Ürünlerin yanındaki + ile ekleyin.</small></button>
+            <a class="btn btn-wa" id="basketWa" href="https://wa.me/905557540363" target="_blank" rel="noopener" aria-disabled="true"><svg class="ic"><use href="#i-wa"/></svg>Siparişi gönder</a>
+          </div>
         </div>
       </div>
     </section>
@@ -113,13 +116,13 @@
     <section id="hikaye" class="story-sec">
       <div class="wrap story-grid">
         <div>
-          <h2>Aynı mutfakta, aynı sofrada, el ele.</h2>
-          <p class="story-lead"><span lang="ku">Hevra</span> Kürtçe bir söz, birlikte demek. Biz de öyle başladık. Annemizden gördüğümüzü bu taş evde birlikte yapıyoruz, kazandığımızı birlikte bölüşüyoruz.</p>
+          <h2>Kadının emeği görünsün diye.</h2>
+          <p class="story-lead"><span lang="ku">Hevra</span> Kürtçe bir söz, birlikte demek. Bu topraklarda kadın hep üretti; salçayı o kaynattı, biberi o kuruttu. Emeği çoğu zaman evin içinde kaldı. Biz o emek görünsün, kadının kendi kazancı olsun diye bir araya geldik.</p>
           <p class="story-quote">Kadın dayanışmasının en güzel adresi.</p>
         </div>
         <dl class="pillars">
-          <div><dt>Üretim</dt><dd>Salça, isot, kurutmalık, turşu. Mevsimi gelince kazan kurulur.</dd></div>
-          <div><dt>Dayanışma</dt><dd>Burada her kadının emeğinin karşılığı var.</dd></div>
+          <div><dt>Üretim</dt><dd>Salça, isot, kurutmalık, turşu, reçel. Buranın kadınları yapar, biz satışa çıkarırız.</dd></div>
+          <div><dt>Dayanışma</dt><dd>Kazanç, üreten kadına döner. Derdimiz daha çok kadına iş açmak.</dd></div>
           <div><dt>Sofra</dt><dd>Avlumuz açık. Günün yemeği pişer, gelen sofraya oturur.</dd></div>
         </dl>
       </div>
@@ -237,6 +240,6 @@
     <a href="https://www.instagram.com/hevrakoop/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg>Instagram</a>
   </nav>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
