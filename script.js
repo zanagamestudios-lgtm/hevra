@@ -1,0 +1,113 @@
+// ─────────────────────────────────────────────────────────────
+// Haftalık menü: her hafta yalnızca bu listeyi güncellemek yeterli.
+// İlk yemek günün ana yemeğidir.
+// ─────────────────────────────────────────────────────────────
+const MENU = [
+  { tr: "Pazartesi", ku: "Duşem",   dishes: ["Terbiyeli tavuk", "Körili makarna", "Salata"] },
+  { tr: "Salı",      ku: "Sêşem",   dishes: ["Türlü", "Bulgur pilavı", "Cacık"] },
+  { tr: "Çarşamba",  ku: "Çarşem",  dishes: ["Lahmacun", "Salata", "Ayran"] },
+  { tr: "Perşembe",  ku: "Pêncşem", dishes: ["Kıymalı ıspanak", "Makarna", "Salata"] },
+  { tr: "Cuma",      ku: "În",      dishes: ["Taze fasulye", "Pilav", "Cacık"] },
+  { tr: "Cumartesi", ku: "Şemî",    dishes: ["Biber dolması", "Mercimek çorbası", "Salata"] },
+  { tr: "Pazar",     ku: "Yekşem",  dishes: ["Mumbar", "Salata"] },
+];
+
+const PHONE = "905557540363";
+const wa = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+const dayIndex = (d) => (d.getDay() + 6) % 7; // Pazartesi = 0
+const todayIndex = dayIndex(new Date());
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const lower = (s) => s.toLocaleLowerCase("tr");
+const bookMsg = (d) => `Merhaba Hevra, ${d.tr} günü menüsünden (${d.dishes.join(", ")}) ... porsiyon ayırtmak istiyorum.`;
+
+// ── 2 · Haftanın sofrası ─────────────────────────────────────
+const week = document.getElementById("week");
+const tpl = document.getElementById("rowTpl");
+MENU.forEach((d, i) => {
+  const li = tpl.content.firstElementChild.cloneNode(true);
+  li.querySelector(".wk-day b").textContent = d.tr;
+  li.querySelector(".wk-day i").textContent = d.ku;
+  li.querySelector(".wk-main").textContent = d.dishes[0];
+  li.querySelector(".wk-sides").textContent = d.dishes.slice(1).map(lower).join(", ");
+  const a = li.querySelector(".wk-book");
+  if (i < todayIndex) {
+    // Geçmiş gün: ayırtılamaz
+    li.classList.add("is-past");
+    a.replaceWith(el("span", "wk-past", "Geçti"));
+  } else {
+    a.href = wa(bookMsg(d));
+    a.setAttribute("aria-label", `${d.tr} için porsiyon ayırt`);
+    if (i === todayIndex) { li.classList.add("is-today"); a.querySelector("span").textContent = "Bugün için ayırt"; }
+  }
+  week.appendChild(li);
+});
+
+// ── 3 · Sipariş: tek cümle ───────────────────────────────────
+const gun = document.getElementById("gun");
+const tur = document.getElementById("tur");
+const kisi = document.getElementById("kisi");
+const plannerWa = document.getElementById("plannerWa");
+const sentence = document.querySelector(".sentence p");
+
+const longDate = (d) => `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} ${MENU[dayIndex(d)].tr}`;
+for (let i = 0; i < 8; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  const o = el("option", null, i === 0 ? "Bugün" : i === 1 ? "Yarın" : longDate(d));
+  o.value = i < 2 ? `${lower(o.textContent)} (${longDate(d)})` : longDate(d);
+  gun.appendChild(o);
+}
+gun.selectedIndex = 1;
+
+// Açılır alanların genişliğini seçili metne göre ayarla
+const sizer = el("span", "sizer"); sentence.appendChild(sizer);
+function fit(sel) { sizer.textContent = sel.options[sel.selectedIndex].textContent; sel.style.width = `${Math.ceil(sizer.getBoundingClientRect().width) + 6}px`; }
+function fitAll() { fit(gun); fit(tur); }
+
+const people = () => Math.min(500, Math.max(1, parseInt(kisi.value, 10) || 1));
+function updateOrder() {
+  kisi.style.width = `${String(kisi.value || "1").length + 0.4}ch`;
+  plannerWa.href = wa(`Merhaba Hevra, ${gun.value} için ${people()} kişilik ${tur.value} istiyorum.`);
+}
+[gun, tur].forEach((s) => s.addEventListener("change", () => { fit(s); updateOrder(); }));
+kisi.addEventListener("input", () => { kisi.value = kisi.value.replace(/\D/g, ""); updateOrder(); });
+kisi.addEventListener("blur", () => { kisi.value = people(); updateOrder(); });
+document.querySelectorAll(".num button").forEach((b) => b.addEventListener("click", () => {
+  const n = people(), up = b.dataset.dir === "1";
+  kisi.value = up ? (n < 5 ? 5 : Math.min(500, n + 5)) : (n <= 5 ? 1 : n - 5);
+  updateOrder();
+}));
+document.getElementById("planner").addEventListener("submit", (e) => e.preventDefault());
+fitAll(); updateOrder();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+addEventListener("resize", fitAll);
+
+// ── Kadın Matinesi ───────────────────────────────────────────
+const priceEl = document.getElementById("price");
+const perHead = document.getElementById("perHead");
+const matineWa = document.getElementById("matineWa");
+const tl = (v) => `${v.toLocaleString("tr-TR")} ₺`;
+function updateMatine() {
+  const r = document.querySelector('input[name="grup"]:checked');
+  const n = Number(r.value), p = Number(r.dataset.price);
+  priceEl.textContent = tl(p);
+  perHead.textContent = n === 1 ? "tek kişi" : `kişi başı ${tl(Math.round(p / n))}, ${tl(600 * n - p)} avantaj`;
+  matineWa.href = wa(`Merhaba Hevra, 5 Aralık Cumartesi Kadın Matinesi için ${n} kişilik yer ayırtmak istiyorum.`);
+}
+document.querySelectorAll('input[name="grup"]').forEach((r) => r.addEventListener("change", updateMatine));
+updateMatine();
+
+// ── Hazır mesajlı WhatsApp bağlantıları ──────────────────────
+document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa(a.dataset.wa)));
+
+// ── Üst menü ─────────────────────────────────────────────────
+const topBar = document.querySelector(".top");
+addEventListener("scroll", () => topBar.classList.toggle("scrolled", scrollY > 30), { passive: true });
+const links = [...document.querySelectorAll(".nav a")];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${en.target.id}`));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
+
+document.getElementById("year").textContent = new Date().getFullYear();
