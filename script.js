@@ -1,4 +1,39 @@
 // ─────────────────────────────────────────────────────────────
+// Ürünler ve fiyatlar: yalnızca bu listeyi güncellemek yeterli.
+// [ad, birim (boş bırakılabilir), fiyat ₺]
+// ─────────────────────────────────────────────────────────────
+const PRODUCTS = [
+  { group: "Salça ve nar ekşisi", items: [
+    ["Domates salçası", "", 350],
+    ["Biber salçası, acı", "", 500],
+    ["Biber salçası, tatlı", "", 500],
+    ["Nar ekşisi", "", 850],
+  ] },
+  { group: "Baharat", items: [
+    ["Sumak", "", 500],
+    ["İsot", "", 850],
+  ] },
+  { group: "Kurutmalık", items: [
+    ["Kızartmalık patlıcan", "kg", 650],
+    ["Kızartmalık biber", "kg", 1000],
+    ["Domates kurusu", "kg", 500],
+    ["Dolmalık biber", "ip", 300],
+    ["Dolmalık acur", "ip", 300],
+    ["Dolmalık patlıcan", "ip", 300],
+    ["Dolmalık kabak", "", 350],
+  ] },
+  { group: "Turşu", items: [
+    ["Karışık turşu", "küçük bidon", 100],
+    ["Karışık turşu", "5 kg bidon", 500],
+    ["Mor lahana turşusu", "küçük bidon", 100],
+    ["Mor lahana turşusu", "5 kg bidon", 500],
+  ] },
+  { group: "Kahve", items: [
+    ["Menengiç kahvesi", "kavanoz", 550],
+  ] },
+];
+
+// ─────────────────────────────────────────────────────────────
 // Haftalık menü: her hafta yalnızca bu listeyi güncellemek yeterli.
 // İlk yemek günün ana yemeğidir.
 // ─────────────────────────────────────────────────────────────
@@ -19,6 +54,62 @@ const todayIndex = dayIndex(new Date());
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const lower = (s) => s.toLocaleLowerCase("tr");
 const bookMsg = (d) => `Merhaba Hevra, ${d.tr} günü menüsünden (${d.dishes.join(", ")}) ... porsiyon ayırtmak istiyorum.`;
+
+// ── Ürünler ve sepet ─────────────────────────────────────────
+const shelves = document.getElementById("shelves");
+const itemTpl = document.getElementById("itemTpl");
+const basketTotal = document.getElementById("basketTotal");
+const basketCount = document.getElementById("basketCount");
+const basketWa = document.getElementById("basketWa");
+const lira = (v) => `${v.toLocaleString("tr-TR")} ₺`;
+const cart = new Map(); // satır → adet
+
+function updateBasket() {
+  const lines = [...cart.entries()].filter(([, q]) => q > 0);
+  if (!lines.length) {
+    basketTotal.textContent = "Sepetiniz boş";
+    basketCount.textContent = "Ürünlerin yanındaki + ile ekleyin.";
+    basketWa.setAttribute("aria-disabled", "true");
+    basketWa.href = `https://wa.me/${PHONE}`;
+    return;
+  }
+  const total = lines.reduce((s, [p, q]) => s + p.price * q, 0);
+  basketTotal.textContent = `Toplam ${lira(total)}`;
+  basketCount.textContent = `${lines.length} çeşit ürün seçtiniz. Teslimatı mesajda konuşuruz.`;
+  basketWa.removeAttribute("aria-disabled");
+  basketWa.href = wa(
+    "Merhaba Hevra, sipariş vermek istiyorum:\n" +
+    lines.map(([p, q]) => `• ${q} × ${p.name}${p.unit ? ` (${p.unit})` : ""}: ${lira(p.price * q)}`).join("\n") +
+    `\nToplam: ${lira(total)}`
+  );
+}
+
+PRODUCTS.forEach((g) => {
+  const shelf = el("section", "shelf");
+  shelf.append(el("h3", null, g.group));
+  const ul = el("ul");
+  g.items.forEach(([name, unit, price]) => {
+    const p = { name, unit, price };
+    const li = itemTpl.content.firstElementChild.cloneNode(true);
+    li.querySelector("b").textContent = name;
+    li.querySelector("small").textContent = unit;
+    li.querySelector(".it-price").textContent = lira(price);
+    const out = li.querySelector("output");
+    const set = (q) => {
+      cart.set(p, q); out.textContent = q;
+      li.classList.toggle("on", q > 0);
+      updateBasket();
+    };
+    li.querySelector(".q-plus").setAttribute("aria-label", `${name} ekle`);
+    li.querySelector(".q-minus").setAttribute("aria-label", `${name} azalt`);
+    li.querySelector(".q-plus").addEventListener("click", () => set(Math.min(99, (cart.get(p) || 0) + 1)));
+    li.querySelector(".q-minus").addEventListener("click", () => set(Math.max(0, (cart.get(p) || 0) - 1)));
+    ul.append(li);
+  });
+  shelf.append(ul);
+  shelves.append(shelf);
+});
+updateBasket();
 
 // ── 2 · Haftanın sofrası ─────────────────────────────────────
 const week = document.getElementById("week");

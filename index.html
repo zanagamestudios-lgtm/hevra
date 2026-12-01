@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hevra Kadın Kooperatifi · Şanlıurfa'da ev yemekleri</title>
-  <meta name="description" content="Şanlıurfa Eyyübiye'de, tarihi taş bir evde kadın emeğiyle pişen ev yemekleri. Haftalık menü; ev, işyeri ve toplu gruplar için yemek siparişi. 0555 754 03 63">
-  <meta property="og:title" content="Hevra Kadın Kooperatifi · Şanlıurfa'da ev yemekleri">
-  <meta property="og:description" content="Taş avluda kadın elinden ev yemeği. Haftalık menü ve toplu siparişler.">
+  <title>Hevra Kadın Kooperatifi · Urfa'dan kadın emeği ürünler</title>
+  <meta name="description" content="Urfa'da kadınların kurduğu Hevra kooperatifinden salça, isot, sumak, nar ekşisi, kurutmalık, turşu ve menengiç kahvesi. WhatsApp'tan sipariş: 0555 754 03 63">
+  <meta property="og:title" content="Hevra Kadın Kooperatifi · Urfa'dan kadın emeği ürünler">
+  <meta property="og:description" content="Salça, isot, kurutmalık, turşu. Hepsi kadın emeği.">
   <meta property="og:image" content="assets/logo-hevra.png">
   <meta name="theme-color" content="#3A0405">
   <meta name="robots" content="noindex">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,9 +54,9 @@
         <img src="assets/logo-hevra-acik.png" alt="Hevra Kadın Girişimi Üretim ve İşletme Kooperatifi" width="299" height="184">
       </a>
       <nav class="nav" aria-label="Ana menü">
+        <a href="#urunler">Ürünler</a>
         <a href="#hikaye">Hikâye</a>
-        <a href="#menu">Menü</a>
-        <a href="#siparis">Sipariş</a>
+        <a href="#menu">Sofra</a>
         <a href="#iletisim">İletişim</a>
       </nav>
       <a class="btn btn-gold top-cta" data-wa="Merhaba Hevra, sipariş vermek istiyorum." href="https://wa.me/905557540363" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>Yazın</span></a>
@@ -64,16 +64,16 @@
   </header>
 
   <main>
-    <!-- 1 · HEVRA: hikâye -->
+    <!-- 1 · HEVRA -->
     <section class="scene hero">
       <div class="bg" style="background-image:url(assets/ig/avlu.jpg)" aria-hidden="true"></div>
       <div class="wrap hero-in">
         <p class="hello"><span class="motif" aria-hidden="true"></span><span lang="ku">Bi xêr hatin</span></p>
         <h1><span lang="ku">Hevra,</span><span>birlikte demek.</span></h1>
-        <p class="lead">Urfa'nın eski çarşısındaki taş evde, aynı mutfakta birlikte üreten ve aynı sofrayı paylaşan kadınların kooperatifiyiz.</p>
+        <p class="lead">Urfa'da kadınların kurduğu bir kooperatifiz. Salçayı biz kaynatıyoruz, isotu biz dövüyoruz, biberi biz kurutuyoruz. Ne satıyorsak bizim elimizden çıktı.</p>
         <div class="actions">
-          <a class="btn btn-gold" href="#hikaye">Hikâyemiz</a>
-          <a class="btn btn-ghost" href="#menu">Haftanın sofrası</a>
+          <a class="btn btn-gold" href="#urunler">Ürünlere bakın</a>
+          <a class="btn btn-ghost" href="#hikaye">Biz kimiz?</a>
         </div>
         <ul class="slogan" aria-label="Hevra'nın üç sözü">
           <li>Üretim</li><li>Dayanışma</li><li>Sofra</li>
@@ -83,27 +83,53 @@
 
     <div class="kilim" aria-hidden="true"></div>
 
-    <!-- 2 · HİKÂYE -->
+    <!-- 2 · ÜRÜNLER: asıl iş -->
+    <section id="urunler" class="shop">
+      <div class="wrap">
+        <div class="shop-head">
+          <h2>Kilerimizden</h2>
+          <p class="sub">Hepsi kadın emeği, hepsi bu toprağın ürünü. İstediğinizi seçin, WhatsApp'tan yazın, hazırlayalım.</p>
+        </div>
+        <div class="shelves" id="shelves"></div>
+        <template id="itemTpl">
+          <li class="it">
+            <div class="it-name"><b></b><small></small></div>
+            <span class="it-price"></span>
+            <div class="it-qty">
+              <button type="button" class="q-minus" aria-label="Azalt">−</button>
+              <output>0</output>
+              <button type="button" class="q-plus" aria-label="Ekle">+</button>
+            </div>
+          </li>
+        </template>
+        <div class="basket" id="basket">
+          <p class="basket-sum"><b id="basketTotal">Sepetiniz boş</b><small id="basketCount">Ürünlerin yanındaki + ile ekleyin.</small></p>
+          <a class="btn btn-wa" id="basketWa" href="https://wa.me/905557540363" target="_blank" rel="noopener" aria-disabled="true"><svg class="ic"><use href="#i-wa"/></svg>Siparişi gönder</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · HİKÂYE -->
     <section id="hikaye" class="story-sec">
       <div class="wrap story-grid">
         <div>
           <h2>Aynı mutfakta, aynı sofrada, el ele.</h2>
-          <p class="story-lead"><span lang="ku">Hevra</span>, Kürtçede “birlikte” anlamına gelir. Kooperatifi kuran kadınlar işe böyle başladı; bugün bu taş evde hem pişiriyor hem misafir ağırlıyoruz.</p>
+          <p class="story-lead"><span lang="ku">Hevra</span> Kürtçe bir söz, birlikte demek. Biz de öyle başladık. Annemizden gördüğümüzü bu taş evde birlikte yapıyoruz, kazandığımızı birlikte bölüşüyoruz.</p>
           <p class="story-quote">Kadın dayanışmasının en güzel adresi.</p>
         </div>
         <dl class="pillars">
-          <div><dt>Üretim</dt><dd>Yemeğinden reçeline, sattığımız her şeyi kendi elimizle yapıyoruz.</dd></div>
-          <div><dt>Dayanışma</dt><dd>Kooperatifte kazanılan, kadın emeğine geri döner.</dd></div>
-          <div><dt>Sofra</dt><dd>Evde öğrendiğimiz tarifleri taş avluda herkesle paylaşıyoruz.</dd></div>
+          <div><dt>Üretim</dt><dd>Salça, isot, kurutmalık, turşu. Mevsimi gelince kazan kurulur.</dd></div>
+          <div><dt>Dayanışma</dt><dd>Burada her kadının emeğinin karşılığı var.</dd></div>
+          <div><dt>Sofra</dt><dd>Avlumuz açık. Günün yemeği pişer, gelen sofraya oturur.</dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- 3 · HAFTANIN SOFRASI -->
+    <!-- 4 · SOFRA -->
     <section id="menu" class="week-sec">
       <div class="wrap narrow">
         <h2>Haftanın sofrası</h2>
-        <p class="sub">Her gün başka bir tencere kaynar. Bugünü ya da önümüzdeki günleri ayırtabilirsiniz.</p>
+        <p class="sub">Avluda her gün yemek çıkar, menü haftadan haftaya değişir. Bugünü ya da önümüzdeki günleri ayırtabilirsiniz.</p>
         <ol class="week" id="week"></ol>
         <template id="rowTpl">
           <li class="wk">
@@ -115,11 +141,11 @@
       </div>
     </section>
 
-    <!-- 4 · SİPARİŞ: tek cümle -->
+    <!-- Toplu yemek: tek cümle -->
     <section id="siparis" class="scene order">
       <div class="bg" style="background-image:url(assets/ig/mutfak.jpg)" aria-hidden="true"></div>
       <div class="wrap">
-        <h2 class="quiet">Sofranızı tek cümleyle ısmarlayın</h2>
+        <h2 class="quiet">Kalabalık sofra mı kuracaksınız?</h2>
         <form class="sentence" id="planner" novalidate>
           <p>
             <select id="gun" aria-label="Hangi gün"></select> için
@@ -140,16 +166,16 @@
             <a class="btn btn-gold" id="plannerWa" href="https://wa.me/905557540363" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp'tan gönder</a>
             <a class="btn btn-ghost" href="tel:+905557540363"><svg class="ic"><use href="#i-phone"/></svg>0555 754 03 63</a>
           </div>
-          <p class="hint">Altı çizili yerlere dokunup değiştirin. Menüyü ve saati mesajda birlikte netleştiririz.</p>
+          <p class="hint">Altı çizili yerlere dokunup değiştirin. Ne pişeceğini mesajda konuşuruz.</p>
         </form>
       </div>
     </section>
 
-    <!-- 5 · ÖZEL ETKİNLİK: davetiye bileti -->
+    <!-- Özel etkinlik -->
     <section id="etkinlik" class="events">
       <div class="wrap narrow">
         <h2>Özel etkinlik</h2>
-        <p class="sub">Avludaki her buluşmaya kendi davetiyesi kesilir.</p>
+        <p class="sub">Avluda buluştuğumuz günler. Yeriniz davetiyeyle ayrılır.</p>
 
         <div class="ticket-wrap">
           <article class="ticket">
@@ -179,13 +205,13 @@
       </div>
     </section>
 
-    <!-- 6 · İLETİŞİM -->
+    <!-- İLETİŞİM -->
     <section id="iletisim" class="scene finale">
       <div class="bg" style="background-image:url(assets/ig/sofra.jpg)" aria-hidden="true"></div>
       <div class="wrap finale-grid">
         <div class="finale-story">
           <span class="motif" aria-hidden="true"></span>
-          <h2>Sofraya bekleriz.</h2>
+          <h2>Kapımız açık.</h2>
           <address>Camikebir Mahallesi, Şekerci Sokak&nbsp;No:56<br>Eyyübiye, Şanlıurfa</address>
         </div>
         <ul class="channels">
@@ -211,6 +237,6 @@
     <a href="https://www.instagram.com/hevrakoop/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg>Instagram</a>
   </nav>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

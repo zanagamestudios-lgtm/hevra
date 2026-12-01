@@ -370,3 +370,63 @@ h2 { line-height: 1.08; }
   .group span { white-space: nowrap; }
   .price small { white-space: normal; max-width: 8.5rem; line-height: 1.25; }
 }
+
+
+/* ══ Ürünler: sitenin asıl işi ══ */
+.shop { padding: var(--sec) 0; background: var(--paper); }
+.shop-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.shop-head h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); color: var(--nar); }
+.shop-head .sub { margin: 0; max-width: 30rem; justify-self: end; }
+.shelves { columns: 2; column-gap: clamp(2rem, 5vw, 4.5rem); }
+.shelf { break-inside: avoid; margin: 0 0 2.4rem; }
+.shelf h3 { font-size: 1.15rem; color: var(--gold); letter-spacing: .02em; display: flex; align-items: center; gap: .7rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(91, 5, 7, .3); }
+.shelf h3::before { content: ""; width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex: none; }
+.shelf ul { list-style: none; margin: 0; padding: 0; }
+.it { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: .8rem .5rem; border-bottom: 1px solid var(--line); border-radius: 10px; transition: background .2s; }
+.it.on { background: rgba(214, 164, 76, .16); }
+.it-name { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.it-name b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--ink); }
+.it-name small { color: var(--muted); font-size: .85rem; }
+.it-name small:empty { display: none; }
+.it-price { font-weight: 600; color: var(--nar); white-space: nowrap; }
+.it-qty { display: flex; align-items: center; gap: .15rem; }
+.it-qty button { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1.5px solid rgba(91, 5, 7, .3); background: transparent; color: var(--nar); font: 400 1.25rem/1 var(--sans); cursor: pointer; transition: background .15s, color .15s; }
+.it-qty button:hover { background: var(--nar); color: var(--paper); border-color: var(--nar); }
+.it-qty output { min-width: 1.6rem; text-align: center; font-weight: 700; }
+.it:not(.on) .q-minus, .it:not(.on) output { visibility: hidden; }
+.basket { position: sticky; bottom: 1rem; z-index: 5; margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; background: var(--nar-deep); color: var(--paper); border-radius: 18px; padding: 1rem 1.2rem 1rem 1.6rem; box-shadow: 0 24px 40px -22px rgba(42, 2, 3, .7); }
+.basket-sum { display: flex; flex-direction: column; line-height: 1.3; }
+.basket-sum b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+.basket-sum small { color: var(--gold-soft); font-size: .88rem; }
+.btn-wa { background: #2E7D32; color: #fff; }
+.btn-wa:hover { background: #256628; }
+.btn-wa[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+/* Zemin sırası */
+.story-sec { background: var(--cream); }
+.week-sec { background: var(--paper); }
+.events { background: var(--cream); }
+.ticket::before, .ticket::after { background: var(--cream); }
+
+@media (max-width: 900px) {
+  .shop-head { grid-template-columns: 1fr; gap: .9rem; }
+  .shop-head .sub { justify-self: start; }
+  .shelves { columns: 1; }
+}
+@media (max-width: 640px) {
+  .nav a:first-child { display: inline; }
+  .nav a[href="#hikaye"] { display: none; }
+  .it { padding: .75rem .3rem; gap: .6rem; }
+  .it-name b { font-size: 1.15rem; }
+  .it-qty button { width: 2.2rem; height: 2.2rem; }
+  .basket { bottom: 4.6rem; padding: .8rem .9rem .9rem 1.1rem; border-radius: 16px; }
+  .basket-sum b { font-size: 1.25rem; }
+  .basket .btn { width: 100%; min-height: 3rem; }
+}
+.basket-sum b { font-family: var(--sans); font-weight: 700; font-size: 1.3rem; letter-spacing: -.01em; }
+@media (max-width: 640px) {
+  .basket { flex-wrap: nowrap; padding: .6rem .6rem .6rem 1.1rem; gap: .6rem; }
+  .basket-sum small { display: none; }
+  .basket-sum b { font-size: 1.1rem; white-space: nowrap; }
+  .basket .btn { width: auto; min-height: 2.8rem; padding: .5rem 1.1rem; font-size: .95rem; white-space: nowrap; }
+}
