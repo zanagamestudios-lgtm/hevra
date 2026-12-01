@@ -155,7 +155,7 @@ function updateBasket() {
 
 PRODUCTS.forEach((g) => {
   const shelf = el("section", "shelf");
-  shelf.style.setProperty("--img", `url("assets/urun/${g.img}.jpg")`);
+  shelf.style.setProperty("--img", `url("assets/urun/${g.img}.jpg?v=3")`);
   shelf.append(el("h3", null, g.group));
   const ul = el("ul");
   g.items.forEach(([name, unit, price]) => {
@@ -192,7 +192,7 @@ MENU.forEach((d, i) => {
   li.querySelector(".wk-main").textContent = d.dishes[0];
   li.querySelector(".wk-sides").textContent = d.dishes.slice(1).map(lower).join(", ");
   const img = dishImage(d.dishes);
-  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("assets/yemek/${img}.jpg?v=2")`); }
+  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("assets/yemek/${img}.jpg?v=3")`); }
   const a = li.querySelector(".wk-book");
   if (i < todayIndex) {
     // Geçmiş gün: ayırtılamaz
