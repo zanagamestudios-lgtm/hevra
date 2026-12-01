@@ -1,86 +1,10 @@
-// ─────────────────────────────────────────────────────────────
-// Ürünler ve fiyatlar: yalnızca bu listeyi güncellemek yeterli.
-// [ad, birim (boş bırakılabilir), fiyat ₺]
-// ─────────────────────────────────────────────────────────────
-const PRODUCTS = [
-  { group: "Salça ve nar ekşisi", img: "salca", items: [
-    ["Domates salçası", "", 350],
-    ["Biber salçası, acı", "", 500],
-    ["Biber salçası, tatlı", "", 500],
-    ["Nar ekşisi", "", 850],
-  ] },
-  { group: "Baharat", img: "baharat", items: [
-    ["Sumak", "", 500],
-    ["İsot", "", 850],
-  ] },
-  { group: "Kurutmalık", img: "kurutmalik", items: [
-    ["Kızartmalık patlıcan", "kg", 650],
-    ["Kızartmalık biber", "kg", 1000],
-    ["Domates kurusu", "kg", 500],
-    ["Dolmalık biber", "ip", 300],
-    ["Dolmalık acur", "ip", 300],
-    ["Dolmalık patlıcan", "ip", 300],
-    ["Dolmalık kabak", "", 350],
-  ] },
-  { group: "Reçel", img: "recel", items: [
-    ["Portakal reçeli", "350 gr", 200],
-    ["Kabak reçeli", "850 gr", 450],
-  ] },
-  { group: "Turşu", img: "tursu", items: [
-    ["Karışık turşu", "küçük bidon", 100],
-    ["Karışık turşu", "5 kg bidon", 500],
-    ["Mor lahana turşusu", "küçük bidon", 100],
-    ["Mor lahana turşusu", "5 kg bidon", 500],
-  ] },
-  { group: "Kahve", img: "kahve", items: [
-    ["Menengiç kahvesi", "kavanoz", 550],
-  ] },
-];
-
-// ─────────────────────────────────────────────────────────────
-// Haftalık menü: her hafta yalnızca bu listeyi güncellemek yeterli.
-// İlk yemek günün ana yemeğidir.
-// ─────────────────────────────────────────────────────────────
-const MENU = [
-  { tr: "Pazartesi", ku: "Duşem",   dishes: ["Terbiyeli tavuk", "Körili makarna", "Salata"] },
-  { tr: "Salı",      ku: "Sêşem",   dishes: ["Türlü", "Bulgur pilavı", "Cacık"] },
-  { tr: "Çarşamba",  ku: "Çarşem",  dishes: ["Lahmacun", "Salata", "Ayran"] },
-  { tr: "Perşembe",  ku: "Pêncşem", dishes: ["Kıymalı ıspanak", "Makarna", "Salata"] },
-  { tr: "Cuma",      ku: "În",      dishes: ["Taze fasulye", "Pilav", "Cacık"] },
-  { tr: "Cumartesi", ku: "Şemî",    dishes: ["Biber dolması", "Mercimek çorbası", "Salata"] },
-  { tr: "Pazar",     ku: "Yekşem",  dishes: ["Mumbar", "Salata"] },
-];
-
-// ─────────────────────────────────────────────────────────────
-// Yemek görseli kütüphanesi: menüye yazılan yemeğin adı burada varsa
-// satırın arkasında o görsel çıkar (assets/yemek/<dosya>.jpg).
-// Yeni yemek eklemek için: görseli klasöre koyun, adını buraya yazın.
-// ─────────────────────────────────────────────────────────────
-const DISH_IMG = {
-  "terbiyeli tavuk": "terbiyeli-tavuk",
-  "türlü": "turlu",
-  "lahmacun": "lahmacun",
-  "kıymalı ıspanak": "kiymali-ispanak",
-  "taze fasulye": "taze-fasulye",
-  "biber dolması": "biber-dolmasi", "fırında biber dolması": "biber-dolmasi",
-  "mumbar": "mumbar",
-  "nohut": "nohut", "nohut pilaki": "nohut", "nohut yemeği": "nohut",
-  "tavuk sote": "tavuk-sote",
-  "kuru fasulye": "kuru-fasulye",
-  "borani": "borani",
-  "körili makarna": "korili-makarna",
-  "bulgur pilavı": "bulgur-pilavi",
-  "pilav": "pilav", "pirinç pilavı": "pilav",
-  "mercimek çorbası": "mercimek-corbasi", "çorba": "mercimek-corbasi",
-  "cacık": "cacik",
-  "salata": "salata", "mevsim salatası": "salata",
-};
-const dishImage = (names) => {
-  for (const n of names) { const f = DISH_IMG[n.toLocaleLowerCase("tr").trim()]; if (f) return f; }
-  // Listede olmayan yemek: beş genel görselden biri (yemeğin adına göre hep aynısı)
-  const s = [...(names[0] || "")].reduce((a, c) => a + c.codePointAt(0), 0);
-  return `genel-${(s % 5) + 1}`;
-};
+// Hevra ana sayfa. Ürünler, haftalık menü ve görseller data.js üzerinden gelir
+// (yayındaki data/site.json; yönetim paneli logoya üç kez tıklayınca açılır).
+(async () => {
+const DATA = await Hevra.load("");
+const PRODUCTS = DATA.products;
+const MENU = DATA.menu;
+const DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
 
 const PHONE = "905557540363";
 const wa = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
@@ -155,10 +79,11 @@ function updateBasket() {
 
 PRODUCTS.forEach((g) => {
   const shelf = el("section", "shelf");
-  shelf.style.setProperty("--img", `url("assets/urun/${g.img}.jpg?v=3")`);
+  if (g.img) shelf.style.setProperty("--img", `url("${Hevra.url(g.img, "")}")`);
   shelf.append(el("h3", null, g.group));
   const ul = el("ul");
-  g.items.forEach(([name, unit, price]) => {
+  g.items.forEach(({ name, unit, price }) => {
+    price = Number(price) || 0; unit = unit || "";
     const p = { name, unit, price };
     const li = itemTpl.content.firstElementChild.cloneNode(true);
     li.querySelector("b").textContent = name;
@@ -189,10 +114,11 @@ MENU.forEach((d, i) => {
   const li = tpl.content.firstElementChild.cloneNode(true);
   li.querySelector(".wk-day b").textContent = d.tr;
   li.querySelector(".wk-day i").textContent = d.ku;
+  if (!d.dishes || !d.dishes.length) return;
   li.querySelector(".wk-main").textContent = d.dishes[0];
   li.querySelector(".wk-sides").textContent = d.dishes.slice(1).map(lower).join(", ");
-  const img = dishImage(d.dishes);
-  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("assets/yemek/${img}.jpg?v=3")`); }
+  const img = Hevra.dishImage(d.dishes, DATA);
+  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("${Hevra.url(img, "")}")`); }
   const a = li.querySelector(".wk-book");
   if (i < todayIndex) {
     // Geçmiş gün: ayırtılamaz
@@ -213,7 +139,7 @@ const kisi = document.getElementById("kisi");
 const plannerWa = document.getElementById("plannerWa");
 const sentence = document.querySelector(".sentence p");
 
-const longDate = (d) => `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} ${MENU[dayIndex(d)].tr}`;
+const longDate = (d) => `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} ${DAYS[dayIndex(d)]}`;
 for (let i = 0; i < 8; i++) {
   const d = new Date(); d.setDate(d.getDate() + i);
   const o = el("option", null, i === 0 ? "Bugün" : i === 1 ? "Yarın" : longDate(d));
@@ -275,3 +201,21 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ── Yönetim paneli: logoya art arda üç tıklama ──────────────
+let clicks = 0, clickTimer = null;
+document.querySelector(".brand").addEventListener("click", (e) => {
+  clicks += 1; clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => (clicks = 0), 700);
+  if (clicks < 3) return;
+  clicks = 0; e.preventDefault();
+  if (window.HevraAdmin) return window.HevraAdmin.open("");
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "admin.css?v=1"; document.head.append(css);
+  const js = document.createElement("script"); js.src = "admin.js?v=1"; js.onload = () => window.HevraAdmin.open(""); document.body.append(js);
+});
+if (DATA.isDraft) {
+  const chip = el("button", "draft-chip", "Taslak görünümü: yalnızca bu cihazda. Düzenlemek için dokunun.");
+  chip.type = "button"; chip.addEventListener("click", () => { clicks = 2; document.querySelector(".brand").click(); });
+  document.body.append(chip);
+}
+})();

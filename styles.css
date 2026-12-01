@@ -572,3 +572,7 @@ h2 { line-height: 1.08; }
 @media (max-width: 900px) {
   .hero { --veil: linear-gradient(180deg, rgba(58, 4, 5, .9) 0%, rgba(74, 5, 7, .8) 55%, rgba(42, 2, 3, .95) 100%); }
 }
+
+/* Taslak görünümü etiketi (yönetim paneli) */
+.draft-chip { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 45; font: 600 .82rem var(--sans); background: var(--gold); color: var(--nar-ink); border: 0; border-radius: 999px; padding: .45rem 1rem; cursor: pointer; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5); max-width: 92vw; }
+@media (max-width: 640px) { .draft-chip { bottom: 4.9rem; } }

@@ -1,0 +1,214 @@
+{
+ "version": 1,
+ "updatedAt": 1,
+ "products": [
+  {
+   "group": "Salça ve nar ekşisi",
+   "img": "assets/urun/salca.jpg",
+   "items": [
+    {
+     "name": "Domates salçası",
+     "unit": "",
+     "price": 350
+    },
+    {
+     "name": "Biber salçası, acı",
+     "unit": "",
+     "price": 500
+    },
+    {
+     "name": "Biber salçası, tatlı",
+     "unit": "",
+     "price": 500
+    },
+    {
+     "name": "Nar ekşisi",
+     "unit": "",
+     "price": 850
+    }
+   ]
+  },
+  {
+   "group": "Baharat",
+   "img": "assets/urun/baharat.jpg",
+   "items": [
+    {
+     "name": "Sumak",
+     "unit": "",
+     "price": 500
+    },
+    {
+     "name": "İsot",
+     "unit": "",
+     "price": 850
+    }
+   ]
+  },
+  {
+   "group": "Kurutmalık",
+   "img": "assets/urun/kurutmalik.jpg",
+   "items": [
+    {
+     "name": "Kızartmalık patlıcan",
+     "unit": "kg",
+     "price": 650
+    },
+    {
+     "name": "Kızartmalık biber",
+     "unit": "kg",
+     "price": 1000
+    },
+    {
+     "name": "Domates kurusu",
+     "unit": "kg",
+     "price": 500
+    },
+    {
+     "name": "Dolmalık biber",
+     "unit": "ip",
+     "price": 300
+    },
+    {
+     "name": "Dolmalık acur",
+     "unit": "ip",
+     "price": 300
+    },
+    {
+     "name": "Dolmalık patlıcan",
+     "unit": "ip",
+     "price": 300
+    },
+    {
+     "name": "Dolmalık kabak",
+     "unit": "",
+     "price": 350
+    }
+   ]
+  },
+  {
+   "group": "Reçel",
+   "img": "assets/urun/recel.jpg",
+   "items": [
+    {
+     "name": "Portakal reçeli",
+     "unit": "350 gr",
+     "price": 200
+    },
+    {
+     "name": "Kabak reçeli",
+     "unit": "850 gr",
+     "price": 450
+    }
+   ]
+  },
+  {
+   "group": "Turşu",
+   "img": "assets/urun/tursu.jpg",
+   "items": [
+    {
+     "name": "Karışık turşu",
+     "unit": "küçük bidon",
+     "price": 100
+    },
+    {
+     "name": "Karışık turşu",
+     "unit": "5 kg bidon",
+     "price": 500
+    },
+    {
+     "name": "Mor lahana turşusu",
+     "unit": "küçük bidon",
+     "price": 100
+    },
+    {
+     "name": "Mor lahana turşusu",
+     "unit": "5 kg bidon",
+     "price": 500
+    }
+   ]
+  },
+  {
+   "group": "Kahve",
+   "img": "assets/urun/kahve.jpg",
+   "items": [
+    {
+     "name": "Menengiç kahvesi",
+     "unit": "kavanoz",
+     "price": 550
+    }
+   ]
+  }
+ ],
+ "menu": [
+  {
+   "tr": "Pazartesi",
+   "ku": "Duşem",
+   "dishes": [
+    "Terbiyeli tavuk",
+    "Körili makarna",
+    "Salata"
+   ]
+  },
+  {
+   "tr": "Salı",
+   "ku": "Sêşem",
+   "dishes": [
+    "Türlü",
+    "Bulgur pilavı",
+    "Cacık"
+   ]
+  },
+  {
+   "tr": "Çarşamba",
+   "ku": "Çarşem",
+   "dishes": [
+    "Lahmacun",
+    "Salata",
+    "Ayran"
+   ]
+  },
+  {
+   "tr": "Perşembe",
+   "ku": "Pêncşem",
+   "dishes": [
+    "Kıymalı ıspanak",
+    "Makarna",
+    "Salata"
+   ]
+  },
+  {
+   "tr": "Cuma",
+   "ku": "În",
+   "dishes": [
+    "Taze fasulye",
+    "Pilav",
+    "Cacık"
+   ]
+  },
+  {
+   "tr": "Cumartesi",
+   "ku": "Şemî",
+   "dishes": [
+    "Biber dolması",
+    "Mercimek çorbası",
+    "Salata"
+   ]
+  },
+  {
+   "tr": "Pazar",
+   "ku": "Yekşem",
+   "dishes": [
+    "Mumbar",
+    "Salata"
+   ]
+  }
+ ],
+ "dishImages": {},
+ "qr": {
+  "dayPrice": "",
+  "note": "",
+  "showWeek": true,
+  "showProducts": true,
+  "sections": []
+ }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hevra · Menü</title>
+  <meta name="description" content="Hevra Kadın Kooperatifi menüsü: günün yemeği, haftanın sofrası ve kiler ürünleri.">
+  <meta name="theme-color" content="#3A0405">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --nar: #5B0507; --nar-deep: #3A0405; --paper: #FBF7EF; --cream: #F3EADA; --gold: #D6A44C; --gold-soft: #EBD6A8; --ink: #231612; --muted: #6F5B4E; --line: rgba(35, 22, 18, .14); --serif: "Marcellus", "Times New Roman", serif; --sans: "Figtree", system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--nar-deep); color: var(--ink); font-family: var(--sans); font-size: 1.05rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+    .page { max-width: 32rem; margin: 0 auto; background: var(--paper); min-height: 100vh; display: flex; flex-direction: column; }
+
+    .head { position: relative; isolation: isolate; background: var(--nar); color: var(--paper); text-align: center; padding: 1.6rem 1.25rem 1.9rem; }
+    .head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/motif-paper.svg") 0 0 / 190px 82px; opacity: .08; }
+    .head button { all: unset; cursor: pointer; display: block; margin: 0 auto; }
+    .head img { height: 96px; width: auto; display: block; margin: 0 auto; }
+    .head p { font-family: var(--serif); color: var(--gold-soft); font-size: 1.05rem; margin-top: .8rem; letter-spacing: .02em; }
+    .band { height: 34px; background: var(--nar-deep) url("../assets/motif-paper.svg") center / 74px 26px repeat-x; }
+
+    main { padding: 1.4rem 1.1rem 1.5rem; display: grid; gap: 2rem; flex: 1; align-content: start; }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; color: var(--nar); display: flex; align-items: center; gap: .7rem; padding-bottom: .55rem; border-bottom: 1px solid rgba(91, 5, 7, .3); }
+    h2::before { content: ""; width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex: none; }
+
+    /* Bugün */
+    .today { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; background: var(--nar) var(--img) right center / 68% auto no-repeat; color: var(--paper); padding: 1.3rem 1.3rem 1.4rem; min-height: 11rem; }
+    .today::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 34%, rgba(91, 5, 7, .86) 52%, rgba(91, 5, 7, .5) 100%); }
+    .today small { display: inline-block; background: var(--gold); color: #2A0203; font-weight: 700; font-size: .78rem; border-radius: 999px; padding: .1rem .7rem; }
+    .today h1 { font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1.05; margin-top: .7rem; max-width: 11ch; }
+    .today p { color: var(--gold-soft); margin-top: .35rem; }
+    .today b { display: block; font-weight: 700; font-size: 1.25rem; margin-top: .9rem; }
+
+    /* Liste satırları: ad .... fiyat */
+    .rows li { display: flex; align-items: baseline; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+    .rows li:last-child { border-bottom: 0; }
+    .rows .n { font-family: var(--serif); font-size: 1.22rem; line-height: 1.2; }
+    .rows .d { display: block; font-family: var(--sans); font-size: .88rem; color: var(--muted); margin-top: .1rem; }
+    .rows .dots { flex: 1; border-bottom: 1px dotted rgba(91, 5, 7, .4); min-width: 1rem; transform: translateY(-.25em); }
+    .rows .p { font-weight: 700; color: var(--nar); white-space: nowrap; }
+    .rows li.now { background: var(--cream); border-radius: 12px; padding: .7rem .8rem; border-bottom: 0; margin: .2rem 0; }
+    .rows .day { flex: none; width: 5.6rem; font-weight: 600; color: var(--nar); font-size: .95rem; }
+    .rows .food { flex: 1; }
+    .sub { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); margin: 1.1rem 0 .1rem; }
+    .note { color: var(--muted); font-size: .92rem; text-align: center; }
+
+    .foot { background: var(--nar-deep); color: var(--paper); padding: 1.4rem 1.1rem 1.6rem; text-align: center; display: grid; gap: .9rem; }
+    .foot .btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .foot .btns a { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 3rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid rgba(235, 214, 168, .45); }
+    .foot .btns a.wa { background: #25D366; border-color: #25D366; color: #fff; }
+    .foot svg { width: 1.2rem; height: 1.2rem; }
+    .foot address { font-style: normal; color: var(--gold-soft); font-size: .95rem; }
+    .foot .site { color: var(--paper); font-weight: 600; text-underline-offset: 4px; }
+    .foot .credit { font-size: .78rem; color: rgba(251, 247, 239, .45); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <button type="button" id="brand" aria-label="Hevra"><img src="../assets/logo-hevra-acik.png?v=3" alt="Hevra Kadın Girişimi Üretim ve İşletme Kooperatifi" width="513" height="468"></button>
+      <p>Üretim, dayanışma, sofra</p>
+    </header>
+    <div class="band" aria-hidden="true"></div>
+
+    <main id="menu" aria-live="polite"></main>
+
+    <footer class="foot">
+      <div class="btns">
+        <a class="wa" href="https://wa.me/905557540363" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>WhatsApp</a>
+        <a href="tel:+905557540363"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3.2l1.6 4.2-2 1.4a12 12 0 0 0 7.6 7.6l1.4-2 4.2 1.6V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>0555 754 03 63</a>
+      </div>
+      <address>Camikebir Mahallesi, Şekerci Sokak No:56, Eyyübiye / Şanlıurfa</address>
+      <a class="site" href="../">Sitemize ve ürünlerimize bakın</a>
+      <p class="credit">Tasarım ve yazılım: Zana Game Studios</p>
+    </footer>
+  </div>
+
+  <script src="../data.js?v=1"></script>
+  <script>
+  (async () => {
+    const ROOT = "../";
+    const D = await Hevra.load(ROOT);
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const lower = (s) => String(s).toLocaleLowerCase("tr");
+    const lira = (v) => (typeof v === "number" ? `${v.toLocaleString("tr-TR")} ₺` : String(v || ""));
+    const main = document.getElementById("menu");
+    const ti = (new Date().getDay() + 6) % 7;
+
+    function row(name, desc, price) {
+      const li = el("li");
+      const n = el("span", "n", name); if (desc) n.append(el("span", "d", desc));
+      li.append(n);
+      if (price !== "" && price != null && price !== 0) li.append(el("span", "dots"), el("span", "p", lira(price)));
+      return li;
+    }
+    function section(title, items) {
+      const s = el("section"); s.append(el("h2", null, title));
+      const ul = el("ul", "rows"); ul.append(...items); s.append(ul);
+      return s;
+    }
+
+    // Bugün
+    const t = D.menu[ti];
+    if (t && t.dishes && t.dishes.length) {
+      const c = el("section", "today");
+      c.style.setProperty("--img", `url("${Hevra.url(Hevra.dishImage(t.dishes, D), ROOT)}")`);
+      c.append(el("small", null, `Bugün, ${t.tr}`), el("h1", null, t.dishes[0]));
+      if (t.dishes.length > 1) c.append(el("p", null, `Yanında ${t.dishes.slice(1).map(lower).join(", ")}`));
+      if (D.qr.dayPrice) c.append(el("b", null, D.qr.dayPrice));
+      main.append(c);
+    }
+
+    // Panelden eklenen bölümler (içecek, tatlı…)
+    D.qr.sections.forEach((s) => {
+      const items = s.items.filter((i) => i.name && i.name.trim()).map((i) => row(i.name, i.desc, i.price));
+      if (items.length) main.append(section(s.title, items));
+    });
+
+    // Haftanın sofrası
+    if (D.qr.showWeek) {
+      const items = D.menu.filter((d) => d.dishes && d.dishes.length).map((d) => {
+        const li = el("li"); if (D.menu.indexOf(d) === ti) li.className = "now";
+        const f = el("span", "food n", d.dishes[0]);
+        if (d.dishes.length > 1) f.append(el("span", "d", d.dishes.slice(1).map(lower).join(", ")));
+        li.append(el("span", "day", d.tr), f);
+        return li;
+      });
+      if (items.length) main.append(section("Haftanın sofrası", items));
+    }
+
+    // Kilerimizden
+    if (D.qr.showProducts) {
+      const s = el("section"); s.append(el("h2", null, "Kilerimizden"));
+      D.products.forEach((g) => {
+        const items = g.items.filter((i) => i.name && i.name.trim()).map((i) => row(i.name, i.unit, Number(i.price) || ""));
+        if (!items.length) return;
+        s.append(el("p", "sub", g.group));
+        const ul = el("ul", "rows"); ul.append(...items); s.append(ul);
+      });
+      main.append(s);
+    }
+    if (D.qr.note) main.append(el("p", "note", D.qr.note));
+
+    // Yönetim paneli: logoya art arda üç tıklama
+    let clicks = 0, timer = null;
+    document.getElementById("brand").addEventListener("click", () => {
+      clicks += 1; clearTimeout(timer); timer = setTimeout(() => (clicks = 0), 700);
+      if (clicks < 3) return; clicks = 0;
+      if (window.HevraAdmin) return window.HevraAdmin.open(ROOT);
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../admin.css?v=1"; document.head.append(css);
+      const js = document.createElement("script"); js.src = "../admin.js?v=1"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
+    });
+  })();
+  </script>
+</body>
+</html>
