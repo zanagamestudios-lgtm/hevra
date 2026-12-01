@@ -561,3 +561,14 @@ h2 { line-height: 1.08; }
 .foot-in .credit { font-size: .82rem; color: rgba(251, 247, 239, .5); }
 .foot-in .credit span, .foot-in .credit a { color: var(--gold-soft); text-decoration: none; }
 .foot-in .credit a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* ══ Asıl logo (el ele üç figür) ve gerçek kapı fotoğrafı ══ */
+.brand img { width: auto; height: clamp(52px, 5.4vw, 64px); }
+.foot-in img { width: auto; height: 84px; }
+.hero .bg { background-position: center 18%; opacity: .62; }
+.hero { --veil: linear-gradient(90deg, rgba(58, 4, 5, .96) 0%, rgba(74, 5, 7, .9) 42%, rgba(91, 5, 7, .5) 72%, rgba(91, 5, 7, .42) 100%), linear-gradient(0deg, rgba(42, 2, 3, .8) 0%, rgba(42, 2, 3, 0) 45%); }
+.kilim { background-size: 96px 32px; }
+@media (max-width: 900px) {
+  .hero { --veil: linear-gradient(180deg, rgba(58, 4, 5, .9) 0%, rgba(74, 5, 7, .8) 55%, rgba(42, 2, 3, .95) 100%); }
+}
