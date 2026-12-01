@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 5,
+ "updatedAt": 6,
  "products": [
   {
    "group": "Salça ve nar ekşisi",
@@ -249,7 +249,7 @@
       "price": "150 ₺"
      },
      {
-      "name": "Amerikano",
+      "name": "Americano",
       "desc": "",
       "price": "150 ₺"
      },
@@ -264,7 +264,7 @@
       "price": "150 ₺"
      },
      {
-      "name": "Neskafe çeşitleri",
+      "name": "Nescafe çeşitleri",
       "desc": "",
       "price": "100 ₺"
      },
