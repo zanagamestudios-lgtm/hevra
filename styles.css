@@ -319,3 +319,22 @@ h1 { letter-spacing: -.03em; }
   h1 { font-size: clamp(2.3rem, 10.6vw, 3.2rem); line-height: 1.04; }
   .quiet::after { display: none; }
 }
+
+/* ══ Yazı tipi: Marcellus — logodaki klasik Roma harfleriyle aynı aile, çizgileri dengeli ══ */
+:root { --serif: "Marcellus", "Times New Roman", serif; }
+h1, h2, h3, .sentence p:first-child, .ticket h3, .story h2, .finale h2, .t-d, .t-m, .price span,
+.wk-main, .wk-day b, .wk-day i, .pillars dt, .slogan, .tk-tag, .tk-top, .hello, .quiet, .story-quote, .finale h3 {
+  font-weight: 400; font-variation-settings: normal; font-style: normal; letter-spacing: -.005em;
+}
+h1 span + span, .sentence select, .sentence input, .sizer { font-style: normal; }
+h1 { letter-spacing: -.015em; line-height: 1.02; }
+h2 { line-height: 1.08; }
+.hello, .quiet, .tk-top { letter-spacing: .02em; }
+.price span { font-family: var(--sans); font-weight: 600; letter-spacing: -.01em; }
+@media (max-width: 640px) {
+  h1, h2, h3, .sentence p:first-child, .ticket h3, .story h2, .finale h2, .t-d, .price span,
+  .wk-main, .wk-day b, .pillars dt, .slogan, .t-m, .hello, .quiet, .tk-tag, .tk-top, .story-quote, .wk-day i { font-weight: 400; font-variation-settings: normal; }
+  .price span { font-weight: 600; }
+  .scene .lead, .story-lead, .sub { font-weight: 400; }
+}
+.num input { font-family: var(--sans); font-weight: 500; font-size: .86em; letter-spacing: -.02em; }
