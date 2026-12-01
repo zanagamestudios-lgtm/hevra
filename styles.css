@@ -301,3 +301,21 @@ h1 { font-size: clamp(3.4rem, 10.5vw, 9rem); }
   .tk-stub .t-d { font-size: 5rem; }
   .tk-stub .btn { width: 100%; }
 }
+
+/* ══ Okunurluk: ince yatay çizgiler kaybolmasın ══
+   Fraunces'te düşük "opsz" ve yüksek ağırlık kılcal çizgileri kalınlaştırır. */
+h1, h2, h3, .sentence p:first-child, .ticket h3, .story h2, .finale h2, .t-d, .price span { font-weight: 400; font-variation-settings: "opsz" 48, "SOFT" 50; letter-spacing: -.022em; }
+h1 { letter-spacing: -.03em; }
+.quiet, .finale h3 { font-variation-settings: "opsz" 24, "SOFT" 50; letter-spacing: 0; }
+.wk-main, .wk-day b, .pillars dt, .slogan, .tk-tag, .tk-top, .hello, .story-quote, .t-m { font-variation-settings: "opsz" 24, "SOFT" 50; }
+.hello, .quiet, .tk-tag, .tk-top, .story-quote, .wk-day i { font-weight: 500; }
+@media (max-width: 640px) {
+  h1, h2, h3, .sentence p:first-child, .ticket h3, .story h2, .finale h2, .t-d, .price span { font-weight: 500; font-variation-settings: "opsz" 20, "SOFT" 50; letter-spacing: -.015em; }
+  .wk-main, .wk-day b, .pillars dt, .slogan, .t-m { font-weight: 500; font-variation-settings: "opsz" 14, "SOFT" 50; }
+  .hello, .quiet, .tk-tag, .tk-top, .story-quote, .wk-day i { font-weight: 600; font-variation-settings: "opsz" 14, "SOFT" 50; }
+  .scene .lead, .story-lead, .sub { font-weight: 500; }
+}
+@media (max-width: 640px) {
+  h1 { font-size: clamp(2.3rem, 10.6vw, 3.2rem); line-height: 1.04; }
+  .quiet::after { display: none; }
+}
