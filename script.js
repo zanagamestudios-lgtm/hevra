@@ -124,11 +124,8 @@ function updateBasket() {
 
 PRODUCTS.forEach((g) => {
   const shelf = el("section", "shelf");
-  const head = el("div", "shelf-head");
-  const im = el("img"); im.src = `assets/urun/${g.img}.jpg`; im.alt = ""; im.loading = "lazy"; im.width = 1152; im.height = 648;
-  im.addEventListener("error", () => { im.remove(); head.classList.add("no-img"); });
-  head.append(im, el("h3", null, g.group));
-  shelf.append(head);
+  shelf.style.setProperty("--img", `url("assets/urun/${g.img}.jpg")`);
+  shelf.append(el("h3", null, g.group));
   const ul = el("ul");
   g.items.forEach(([name, unit, price]) => {
     const p = { name, unit, price };

@@ -477,3 +477,22 @@ h2 { line-height: 1.08; }
   .bl { grid-template-columns: 1fr auto auto; gap: .5rem; }
   .bl-sum { display: none; }
 }
+
+
+/* ══ Raflar: ürünler görselin üstünde. Solda krem, sağa doğru görsel açılır, en sağda bile hafif silik ══ */
+.shelves { columns: 1; }
+.shelf { position: relative; isolation: isolate; overflow: hidden; border-radius: 20px; margin: 0 0 1.4rem; padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.3rem, 3.5vw, 2.6rem); min-height: 15rem;
+  background: var(--cream) var(--img) right center / cover no-repeat; }
+.shelf::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(251, 247, 239, .97) 0%, rgba(251, 247, 239, .94) 36%, rgba(251, 247, 239, .62) 58%, rgba(251, 247, 239, .3) 80%, rgba(251, 247, 239, .2) 100%); }
+.shelf > h3, .shelf > ul { max-width: 33rem; }
+.shelf h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); color: var(--nar); letter-spacing: 0; border: 0; padding: 0 0 .6rem; }
+.shelf h3::before { background: var(--gold); }
+.shelf .it { border-bottom: 1px solid rgba(91, 5, 7, .16); padding: .7rem .4rem; }
+.shelf .it:last-child { border-bottom: 0; }
+.shelf .it.on { background: rgba(214, 164, 76, .28); }
+@media (max-width: 760px) {
+  .shelf { min-height: 0; background-position: 78% center; }
+  .shelf::before { background: linear-gradient(90deg, rgba(251, 247, 239, .96) 0%, rgba(251, 247, 239, .9) 45%, rgba(251, 247, 239, .72) 100%); }
+  .shelf > h3, .shelf > ul { max-width: none; }
+}
