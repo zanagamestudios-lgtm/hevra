@@ -23,8 +23,8 @@ const PRODUCTS = [
     ["Dolmalık kabak", "", 350],
   ] },
   { group: "Reçel", img: "recel", items: [
-    ["Portakal reçeli", "", 200],
-    ["Kabak reçeli", "", 450],
+    ["Portakal reçeli", "350 gr", 200],
+    ["Kabak reçeli", "850 gr", 450],
   ] },
   { group: "Turşu", img: "tursu", items: [
     ["Karışık turşu", "küçük bidon", 100],
