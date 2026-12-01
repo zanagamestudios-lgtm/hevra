@@ -192,7 +192,7 @@ MENU.forEach((d, i) => {
   li.querySelector(".wk-main").textContent = d.dishes[0];
   li.querySelector(".wk-sides").textContent = d.dishes.slice(1).map(lower).join(", ");
   const img = dishImage(d.dishes);
-  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("assets/yemek/${img}.jpg")`); }
+  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("assets/yemek/${img}.jpg?v=2")`); }
   const a = li.querySelector(".wk-book");
   if (i < todayIndex) {
     // Geçmiş gün: ayırtılamaz
