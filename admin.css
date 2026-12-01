@@ -55,3 +55,10 @@
   .adm-row.dish > .adm-move { justify-self: end; }
   .adm-status { display: none; }
 }
+
+/* Giriş */
+.adm-gate { align-items: center; justify-content: center; background: rgba(58, 4, 5, .96); padding: 1rem; }
+.adm-gate-box { background: #FBF7EF; border-radius: 20px; padding: 1.6rem; width: min(100%, 22rem); display: grid; gap: .9rem; }
+.adm-gate-box h3 { font-family: "Marcellus", serif; font-weight: 400; font-size: 1.6rem; color: #5B0507; margin: 0; }
+.adm-gate-btns { display: flex; gap: .5rem; }
+.adm-gate-btns .adm-btn { flex: 1; }

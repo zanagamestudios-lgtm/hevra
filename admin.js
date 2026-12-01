@@ -251,8 +251,39 @@
     if (dirty) { H.saveDraft(D); location.reload(); }
   }
 
+  // Panel şifresi: düz metin yerine SHA-256 özeti tutulur. Asıl koruma yayınlama anahtarıdır.
+  const PASS_HASH = "caf8a006a0a67ad7c622e5a656cd4ee7e244b0e8275e85b16fa246511db84e1e";
+  const PASS_OK = "hevra-panel-acik";
+  async function sha256(s) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function askPassword() {
+    return new Promise((resolve) => {
+      const inp = h("input", { type: "password", class: "adm-in", autocomplete: "current-password", "aria-label": "Panel şifresi", placeholder: "Şifre" });
+      const msg = h("p", { class: "adm-log", role: "alert" });
+      const done = (ok) => { document.documentElement.style.overflow = ""; gate.remove(); resolve(ok); };
+      const form = h("form", { class: "adm-gate-box" },
+        h("h3", null, "Hevra yönetim"),
+        field("Şifre", inp), msg,
+        h("div", { class: "adm-gate-btns" }, h("button", { type: "submit", class: "adm-btn primary" }, "Giriş"), btn("Vazgeç", () => done(false), "ghost")));
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if ((await sha256(inp.value)) === PASS_HASH) { try { sessionStorage.setItem(PASS_OK, "1"); } catch (err) {} done(true); }
+        else { msg.dataset.kind = "err"; msg.textContent = "Şifre yanlış."; inp.select(); }
+      });
+      const gate = h("div", { class: "adm adm-gate", role: "dialog", "aria-modal": "true", "aria-label": "Yönetim girişi" }, form);
+      document.body.append(gate);
+      document.documentElement.style.overflow = "hidden";
+      inp.focus();
+    });
+  }
+
+  let opening = false;
   async function open(r) {
-    if (box) return;
+    if (box || opening) return;
+    let ok = false; try { ok = sessionStorage.getItem(PASS_OK) === "1"; } catch (e) {}
+    if (!ok) { opening = true; ok = await askPassword(); opening = false; if (!ok) return; }
     root = r || "";
     D = await H.load(root); delete D.isDraft;
     statusEl = h("span", { class: "adm-status", role: "status" });
