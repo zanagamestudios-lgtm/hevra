@@ -496,3 +496,13 @@ h2 { line-height: 1.08; }
   .shelf::before { background: linear-gradient(90deg, rgba(251, 247, 239, .96) 0%, rgba(251, 247, 239, .9) 45%, rgba(251, 247, 239, .72) 100%); }
   .shelf > h3, .shelf > ul { max-width: none; }
 }
+
+/* Krem perdenin merkezi sola: sağda görsel daha net */
+.shelf::before { background: linear-gradient(90deg, rgba(251, 247, 239, .97) 0%, rgba(251, 247, 239, .9) 24%, rgba(251, 247, 239, .5) 44%, rgba(251, 247, 239, .16) 68%, rgba(251, 247, 239, .08) 100%); }
+@media (max-width: 760px) {
+  .shelf::before { background: linear-gradient(90deg, rgba(251, 247, 239, .95) 0%, rgba(251, 247, 239, .8) 40%, rgba(251, 247, 239, .48) 100%); }
+  .shelf .it-price { text-shadow: 0 0 6px rgba(251, 247, 239, .9); }
+}
+.shelf .it-qty button { background: rgba(251, 247, 239, .92); border-color: rgba(91, 5, 7, .45); }
+.shelf .it-qty button:hover { background: var(--nar); }
+.shelf .it-qty output { background: rgba(251, 247, 239, .92); border-radius: 999px; padding: .1rem .2rem; }
