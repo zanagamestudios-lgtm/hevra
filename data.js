@@ -60,7 +60,7 @@
     dishImages: {},
     // QR menü
     // QR menü: müşteriden gelen liste (1 Aralık 2026). Panelden düzenlenir.
-    qr: { dayPrice: "400 ₺", note: "", showWeek: false, showProducts: false, sections: [{"title": "Kahvaltı", "items": [{"name": "Serpme kahvaltı", "desc": "", "price": "600 ₺"}]}, {"title": "Sıcak içecekler", "items": [{"name": "Çay", "desc": "", "price": "30 ₺"}, {"name": "Türk kahvesi", "desc": "", "price": "150 ₺"}, {"name": "Menengiç kahvesi", "desc": "", "price": "150 ₺"}, {"name": "Mırra", "desc": "", "price": "150 ₺"}, {"name": "Amerikano", "desc": "", "price": "150 ₺"}, {"name": "Latte", "desc": "", "price": "150 ₺"}, {"name": "French press", "desc": "", "price": "150 ₺"}, {"name": "Neskafe çeşitleri", "desc": "", "price": "100 ₺"}, {"name": "Salep", "desc": "", "price": "150 ₺"}, {"name": "Sıcak çikolata", "desc": "", "price": "150 ₺"}, {"name": "Kış çayı", "desc": "", "price": "150 ₺"}, {"name": "Bitki çayı", "desc": "Nane, limon, kekik ya da ıhlamur; bardak", "price": "30 ₺"}]}, {"title": "Soğuk içecekler", "items": [{"name": "Sıkma portakal suyu", "desc": "", "price": "150 ₺"}, {"name": "Gül şerbeti", "desc": "", "price": "150 ₺"}, {"name": "Maden suları", "desc": "", "price": "60 ₺"}, {"name": "Su", "desc": "", "price": "20 ₺"}]}] },
+    qr: { dayPrice: "400 ₺", note: "", showWeek: false, showProducts: false, sections: [{"title": "Kahvaltı", "items": [{"name": "Serpme kahvaltı", "desc": "2 kişilik. Eklenen her kişi için +300 ₺", "price": "600 ₺"}, {"name": "Kahvaltı tabağı", "desc": "", "price": "300 ₺"}]}, {"title": "Sıcak içecekler", "items": [{"name": "Çay", "desc": "", "price": "30 ₺"}, {"name": "Türk kahvesi", "desc": "", "price": "150 ₺"}, {"name": "Menengiç kahvesi", "desc": "", "price": "150 ₺"}, {"name": "Mırra", "desc": "", "price": "150 ₺"}, {"name": "Amerikano", "desc": "", "price": "150 ₺"}, {"name": "Latte", "desc": "", "price": "150 ₺"}, {"name": "French press", "desc": "", "price": "150 ₺"}, {"name": "Neskafe çeşitleri", "desc": "", "price": "100 ₺"}, {"name": "Salep", "desc": "", "price": "150 ₺"}, {"name": "Sıcak çikolata", "desc": "", "price": "150 ₺"}, {"name": "Kış çayı", "desc": "", "price": "150 ₺"}, {"name": "Bitki çayı", "desc": "Nane, limon, kekik ya da ıhlamur; bardak", "price": "30 ₺"}]}, {"title": "Soğuk içecekler", "items": [{"name": "Sıkma portakal suyu", "desc": "", "price": "150 ₺"}, {"name": "Gül şerbeti", "desc": "", "price": "150 ₺"}, {"name": "Maden suları", "desc": "", "price": "60 ₺"}, {"name": "Su", "desc": "", "price": "20 ₺"}]}] },
   };
 
   // Hazır yemek görseli kütüphanesi (assets/yemek/<dosya>.jpg)
@@ -77,7 +77,7 @@
     // QR menü: aperatif, tatlı, içecek
     "lebeniye": "lebeniye", "börek": "borek", "kısır": "kisir", "çiğ köfte": "cig-kofte",
     "yaprak sarma": "yaprak-sarma", "sarma": "yaprak-sarma", "patates kızartması": "patates-kizartmasi",
-    "serpme kahvaltı": "serpme-kahvalti", "kahvaltı": "serpme-kahvalti", "menemen": "menemen", "sahanda yumurta": "sahanda-yumurta",
+    "serpme kahvaltı": "serpme-kahvalti", "kahvaltı": "serpme-kahvalti", "kahvaltı tabağı": "kahvalti-tabagi", "menemen": "menemen", "sahanda yumurta": "sahanda-yumurta",
     "şıllık": "sillik", "sütlaç": "sutlac", "dilim pasta": "dilim-pasta", "pasta": "dilim-pasta",
     "çay": "cay", "menengiç kahvesi": "menengic-kahvesi", "türk kahvesi": "turk-kahvesi", "mırra": "mirra",
     "zahter çayı": "zahter-cayi", "ayran": "ayran", "limonata": "limonata", "reyhan şerbeti": "reyhan-serbeti",

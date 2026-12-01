@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 4,
+ "updatedAt": 5,
  "products": [
   {
    "group": "Salça ve nar ekşisi",
@@ -215,8 +215,13 @@
     "items": [
      {
       "name": "Serpme kahvaltı",
-      "desc": "",
+      "desc": "2 kişilik. Eklenen her kişi için +300 ₺",
       "price": "600 ₺"
+     },
+     {
+      "name": "Kahvaltı tabağı",
+      "desc": "",
+      "price": "300 ₺"
      }
     ]
    },
