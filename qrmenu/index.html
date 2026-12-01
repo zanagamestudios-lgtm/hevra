@@ -43,6 +43,11 @@
     /* Liste satırları: ad .... fiyat */
     .rows li { display: flex; align-items: baseline; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
     .rows li:last-child { border-bottom: 0; }
+    /* Satırın arkasında küçük görsel: satır büyümez, soldan krem perde */
+    .rows li.has-img { position: relative; isolation: isolate; overflow: hidden; background: var(--paper) var(--img) right center / 46% auto no-repeat padding-box; padding-right: .7rem; }
+    .rows li.has-img::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(251, 247, 239, 1) 0%, rgba(251, 247, 239, 1) 55%, rgba(251, 247, 239, .9) 64%, rgba(251, 247, 239, .55) 82%, rgba(251, 247, 239, .38) 100%); }
+    .rows li.has-img .dots { border-bottom-color: transparent; }
+    .rows li.has-img .p { background: rgba(251, 247, 239, .9); border-radius: 999px; padding: .05rem .55rem; }
     .rows .n { font-family: var(--serif); font-size: 1.22rem; line-height: 1.2; }
     .rows .d { display: block; font-family: var(--sans); font-size: .88rem; color: var(--muted); margin-top: .1rem; }
     .rows .dots { flex: 1; border-bottom: 1px dotted rgba(91, 5, 7, .4); min-width: 1rem; transform: translateY(-.25em); }
@@ -84,7 +89,7 @@
     </footer>
   </div>
 
-  <script src="../data.js?v=3"></script>
+  <script src="../data.js?v=4"></script>
   <script>
   (async () => {
     const ROOT = "../";
@@ -95,8 +100,9 @@
     const main = document.getElementById("menu");
     const ti = (new Date().getDay() + 6) % 7;
 
-    function row(name, desc, price) {
+    function row(name, desc, price, img) {
       const li = el("li");
+      if (img) { li.className = "has-img"; li.style.setProperty("--img", `url("${Hevra.url(img, ROOT)}")`); }
       const n = el("span", "n", name); if (desc) n.append(el("span", "d", desc));
       li.append(n);
       if (price !== "" && price != null && price !== 0) li.append(el("span", "dots"), el("span", "p", lira(price)));
@@ -121,7 +127,7 @@
 
     // Panelden eklenen bölümler (içecek, tatlı…)
     D.qr.sections.forEach((s) => {
-      const items = s.items.filter((i) => i.name && i.name.trim()).map((i) => row(i.name, i.desc, i.price));
+      const items = s.items.filter((i) => i.name && i.name.trim()).map((i) => row(i.name, i.desc, i.price, Hevra.itemImage(i, D)));
       if (items.length) main.append(section(s.title, items));
     });
 
@@ -133,8 +139,8 @@
       clicks += 1; clearTimeout(timer); timer = setTimeout(() => (clicks = 0), 700);
       if (clicks < 3) return; clicks = 0;
       if (window.HevraAdmin) return window.HevraAdmin.open(ROOT);
-      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../admin.css?v=2"; document.head.append(css);
-      const js = document.createElement("script"); js.src = "../admin.js?v=5"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../admin.css?v=3"; document.head.append(css);
+      const js = document.createElement("script"); js.src = "../admin.js?v=6"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
     });
   })();
   </script>

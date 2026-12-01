@@ -7,7 +7,7 @@
   const REPO = "zanagamestudios-lgtm/hevra";   // yayın deposu
   const BRANCH = "main";
   const DRAFT_KEY = "hevra-taslak";
-  const ASSET_V = "3";
+  const ASSET_V = "4";
 
   const DEFAULTS = {
     version: 1,
@@ -74,6 +74,14 @@
     "pilav": "pilav", "pirinç pilavı": "pilav",
     "mercimek çorbası": "mercimek-corbasi", "çorba": "mercimek-corbasi",
     "cacık": "cacik", "salata": "salata", "mevsim salatası": "salata",
+    // QR menü: aperatif, tatlı, içecek
+    "lebeniye": "lebeniye", "börek": "borek", "kısır": "kisir", "çiğ köfte": "cig-kofte",
+    "yaprak sarma": "yaprak-sarma", "sarma": "yaprak-sarma", "patates kızartması": "patates-kizartmasi",
+    "serpme kahvaltı": "serpme-kahvalti", "kahvaltı": "serpme-kahvalti", "menemen": "menemen", "sahanda yumurta": "sahanda-yumurta",
+    "şıllık": "sillik", "sütlaç": "sutlac", "dilim pasta": "dilim-pasta", "pasta": "dilim-pasta",
+    "çay": "cay", "menengiç kahvesi": "menengic-kahvesi", "türk kahvesi": "turk-kahvesi", "mırra": "mirra",
+    "zahter çayı": "zahter-cayi", "ayran": "ayran", "limonata": "limonata", "reyhan şerbeti": "reyhan-serbeti",
+    "şalgam": "salgam", "su": "su",
   };
 
   const key = (s) => String(s || "").toLocaleLowerCase("tr").trim();
@@ -86,6 +94,14 @@
     for (const n of names) { const f = DISH_IMG[key(n)]; if (f) return `assets/yemek/${f}.jpg`; }
     const s = [...(names[0] || "")].reduce((a, c) => a + c.codePointAt(0), 0);
     return `assets/yemek/genel-${(s % 5) + 1}.jpg`;
+  }
+
+  // Tek bir ürünün görseli: önce kendi yüklenen görseli, sonra kütüphane; yoksa null (genel görsel kullanılmaz).
+  function itemImage(item, data) {
+    if (item && item.img) return item.img;
+    const k = key(item && item.name), up = (data && data.dishImages) || {};
+    if (up[k]) return up[k];
+    return DISH_IMG[k] ? `assets/yemek/${DISH_IMG[k]}.jpg` : null;
   }
 
   // Yolu sayfanın bulunduğu yere göre adrese çevirir (root: "" ya da "../")
@@ -123,5 +139,5 @@
     return published;
   }
 
-  window.Hevra = { REPO, BRANCH, DEFAULTS, DISH_IMG, key, clone, dishImage, url, normalize, load, readDraft, saveDraft, clearDraft };
+  window.Hevra = { REPO, BRANCH, DEFAULTS, DISH_IMG, key, clone, dishImage, itemImage, url, normalize, load, readDraft, saveDraft, clearDraft };
 })();

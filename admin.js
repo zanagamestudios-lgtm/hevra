@@ -129,7 +129,7 @@
     };
     const link = `${root}qrmenu/`;
     const out = [
-      h("p", { class: "adm-help" }, "QR menü, masadaki karekoddan açılan ayrı sayfadır ve o an oradaki müşteri içindir. Günün menüsü haftalık menüden kendiliğinden gelir. Aşağıda içecek, tatlı gibi bölümleri düzenleyebilirsiniz."),
+      h("p", { class: "adm-help" }, "QR menü, masadaki karekoddan açılan ayrı sayfadır ve o an oradaki müşteri içindir. Günün menüsü haftalık menüden kendiliğinden gelir. Aşağıda içecek, tatlı gibi bölümleri düzenleyebilirsiniz. Adı kütüphanede olan ürünün görseli kendiliğinden gelir; yüklediğiniz fotoğraf da satırda aynı krem perdeyle görünür."),
       h("p", { class: "adm-help" }, "Sayfa: ", h("a", { href: link, target: "_blank", rel: "noopener" }, "QR menüyü aç")),
       h("section", { class: "adm-card" },
         field("Günün menüsü fiyatı (boş bırakılabilir)", input(q.dayPrice, (v) => (q.dayPrice = v), { placeholder: "Ör. 250 ₺" })),
@@ -141,7 +141,8 @@
         input(it.name, (v) => (it.name = v), { placeholder: "Ad", "aria-label": "Ad" }),
         input(it.desc, (v) => (it.desc = v), { placeholder: "Açıklama (isteğe bağlı)", "aria-label": "Açıklama" }),
         input(it.price, (v) => (it.price = v), { placeholder: "Fiyat", "aria-label": "Fiyat" }),
-        moveBtns(s.items, i, "Satırı")));
+        moveBtns(s.items, i, "Satırı"),
+        imagePicker(H.itemImage(it, D) || "", 1280, (u) => (it.img = u), it.img ? () => { delete it.img; } : null)));
       out.push(h("section", { class: "adm-card" },
         h("div", { class: "adm-card-head" },
           input(s.title, (v) => (s.title = v), { class: "adm-in title", placeholder: "Bölüm adı", "aria-label": "Bölüm adı" }),
@@ -200,6 +201,7 @@
     };
     for (const g of P.products) if (/^data:/.test(g.img || "")) g.img = await upload(g.img, g.group);
     for (const k of Object.keys(P.dishImages)) if (/^data:/.test(P.dishImages[k])) P.dishImages[k] = await upload(P.dishImages[k], k);
+    for (const s of P.qr.sections) for (const it of s.items) if (/^data:/.test(it.img || "")) it.img = await upload(it.img, it.name || s.title);
     P.updatedAt = stamp;
     delete P.isDraft; delete P.publishedAt; delete P.uploaded;
     log("Liste kaydediliyor…");

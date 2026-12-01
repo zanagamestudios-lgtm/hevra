@@ -62,3 +62,5 @@
 .adm-gate-box h3 { font-family: "Marcellus", serif; font-weight: 400; font-size: 1.6rem; color: #5B0507; margin: 0; }
 .adm-gate-btns { display: flex; gap: .5rem; }
 .adm-gate-btns .adm-btn { flex: 1; }
+
+.adm-row.three > .adm-img { grid-column: 1 / -1; }
