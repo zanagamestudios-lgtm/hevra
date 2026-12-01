@@ -544,3 +544,15 @@ h2 { line-height: 1.08; }
   .wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 28%, rgba(91, 5, 7, .88) 42%, rgba(91, 5, 7, .5) 72%, rgba(91, 5, 7, .28) 100%); }
 }
 .shelf .it-price { background: rgba(251, 247, 239, .88); border-radius: 999px; padding: .15rem .6rem; }
+
+/* Krem perde daha sağda: görseller silik bir doku gibi kalsın */
+.shelf::before { background: linear-gradient(90deg, rgba(251, 247, 239, .98) 0%, rgba(251, 247, 239, .96) 48%, rgba(251, 247, 239, .82) 64%, rgba(251, 247, 239, .58) 82%, rgba(251, 247, 239, .42) 100%); }
+.wk.has-img::before { background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, 1) 52%, rgba(243, 234, 218, .9) 62%, rgba(243, 234, 218, .62) 80%, rgba(243, 234, 218, .42) 100%); }
+.wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 52%, rgba(91, 5, 7, .9) 62%, rgba(91, 5, 7, .62) 80%, rgba(91, 5, 7, .42) 100%); }
+@media (max-width: 760px) {
+  .shelf::before { background: linear-gradient(90deg, rgba(251, 247, 239, .97) 0%, rgba(251, 247, 239, .92) 55%, rgba(251, 247, 239, .7) 100%); }
+}
+@media (max-width: 640px) {
+  .wk.has-img::before { background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, 1) 40%, rgba(243, 234, 218, .9) 58%, rgba(243, 234, 218, .68) 100%); }
+  .wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 40%, rgba(91, 5, 7, .9) 58%, rgba(91, 5, 7, .68) 100%); }
+}
