@@ -59,7 +59,7 @@
     // Yönetim panelinden yüklenen yemek görselleri: { "yemek adı (küçük harf)": "yol" }. Kütüphaneden önce gelir.
     dishImages: {},
     // QR menü
-    qr: { dayPrice: "", note: "", showWeek: true, showProducts: true, sections: [] },
+    qr: { dayPrice: "", note: "", showWeek: true, showProducts: false, sections: [] },
   };
 
   // Hazır yemek görseli kütüphanesi (assets/yemek/<dosya>.jpg)

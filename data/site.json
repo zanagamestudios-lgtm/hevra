@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1,
+ "updatedAt": 2,
  "products": [
   {
    "group": "Salça ve nar ekşisi",
@@ -208,7 +208,7 @@
   "dayPrice": "",
   "note": "",
   "showWeek": true,
-  "showProducts": true,
+  "showProducts": false,
   "sections": []
  }
 }

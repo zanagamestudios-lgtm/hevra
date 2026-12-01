@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hevra · Menü</title>
-  <meta name="description" content="Hevra Kadın Kooperatifi menüsü: günün yemeği, haftanın sofrası ve kiler ürünleri.">
+  <meta name="description" content="Hevra Kadın Kooperatifi menüsü: günün yemeği ve haftanın sofrası.">
   <meta name="theme-color" content="#3A0405">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -84,7 +84,7 @@
     </footer>
   </div>
 
-  <script src="../data.js?v=1"></script>
+  <script src="../data.js?v=2"></script>
   <script>
   (async () => {
     const ROOT = "../";
@@ -137,17 +137,6 @@
       if (items.length) main.append(section("Haftanın sofrası", items));
     }
 
-    // Kilerimizden
-    if (D.qr.showProducts) {
-      const s = el("section"); s.append(el("h2", null, "Kilerimizden"));
-      D.products.forEach((g) => {
-        const items = g.items.filter((i) => i.name && i.name.trim()).map((i) => row(i.name, i.unit, Number(i.price) || ""));
-        if (!items.length) return;
-        s.append(el("p", "sub", g.group));
-        const ul = el("ul", "rows"); ul.append(...items); s.append(ul);
-      });
-      main.append(s);
-    }
     if (D.qr.note) main.append(el("p", "note", D.qr.note));
 
     // Yönetim paneli: logoya art arda üç tıklama
@@ -157,7 +146,7 @@
       if (clicks < 3) return; clicks = 0;
       if (window.HevraAdmin) return window.HevraAdmin.open(ROOT);
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../admin.css?v=2"; document.head.append(css);
-      const js = document.createElement("script"); js.src = "../admin.js?v=3"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
+      const js = document.createElement("script"); js.src = "../admin.js?v=4"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
     });
   })();
   </script>

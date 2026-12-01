@@ -211,7 +211,7 @@ document.querySelector(".brand").addEventListener("click", (e) => {
   clicks = 0; e.preventDefault();
   if (window.HevraAdmin) return window.HevraAdmin.open("");
   const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "admin.css?v=2"; document.head.append(css);
-  const js = document.createElement("script"); js.src = "admin.js?v=3"; js.onload = () => window.HevraAdmin.open(""); document.body.append(js);
+  const js = document.createElement("script"); js.src = "admin.js?v=4"; js.onload = () => window.HevraAdmin.open(""); document.body.append(js);
 });
 if (DATA.isDraft) {
   const chip = el("button", "draft-chip", "Taslak görünümü: yalnızca bu cihazda. Düzenlemek için dokunun.");

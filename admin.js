@@ -121,7 +121,7 @@
 
   // ── QR menü ──
   function tabQr() {
-    const q = D.qr;
+    const q = D.qr; q.showProducts = false; // QR menüde kiler ürünleri gösterilmez
     const check = (label, keyName) => {
       const c = h("input", { type: "checkbox" }); c.checked = !!q[keyName];
       c.addEventListener("change", () => { q[keyName] = c.checked; changed(); });
@@ -134,8 +134,7 @@
       h("section", { class: "adm-card" },
         field("Günün menüsü fiyatı (boş bırakılabilir)", input(q.dayPrice, (v) => (q.dayPrice = v), { placeholder: "Ör. 250 ₺" })),
         field("Sayfanın altına not (boş bırakılabilir)", input(q.note, (v) => (q.note = v), { placeholder: "Ör. Fiyatlara servis dahildir." })),
-        check("Haftanın menüsünü göster", "showWeek"),
-        check("Kiler ürünlerini göster", "showProducts")),
+        check("Haftanın menüsünü göster", "showWeek")),
     ];
     q.sections.forEach((s, si) => {
       const rows = s.items.map((it, i) => h("div", { class: "adm-row three" },
