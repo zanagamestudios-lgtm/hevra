@@ -51,6 +51,37 @@ const MENU = [
   { tr: "Pazar",     ku: "Yekşem",  dishes: ["Mumbar", "Salata"] },
 ];
 
+// ─────────────────────────────────────────────────────────────
+// Yemek görseli kütüphanesi: menüye yazılan yemeğin adı burada varsa
+// satırın arkasında o görsel çıkar (assets/yemek/<dosya>.jpg).
+// Yeni yemek eklemek için: görseli klasöre koyun, adını buraya yazın.
+// ─────────────────────────────────────────────────────────────
+const DISH_IMG = {
+  "terbiyeli tavuk": "terbiyeli-tavuk",
+  "türlü": "turlu",
+  "lahmacun": "lahmacun",
+  "kıymalı ıspanak": "kiymali-ispanak",
+  "taze fasulye": "taze-fasulye",
+  "biber dolması": "biber-dolmasi", "fırında biber dolması": "biber-dolmasi",
+  "mumbar": "mumbar",
+  "nohut": "nohut", "nohut pilaki": "nohut", "nohut yemeği": "nohut",
+  "tavuk sote": "tavuk-sote",
+  "kuru fasulye": "kuru-fasulye",
+  "borani": "borani",
+  "körili makarna": "korili-makarna",
+  "bulgur pilavı": "bulgur-pilavi",
+  "pilav": "pilav", "pirinç pilavı": "pilav",
+  "mercimek çorbası": "mercimek-corbasi", "çorba": "mercimek-corbasi",
+  "cacık": "cacik",
+  "salata": "salata", "mevsim salatası": "salata",
+};
+const dishImage = (names) => {
+  for (const n of names) { const f = DISH_IMG[n.toLocaleLowerCase("tr").trim()]; if (f) return f; }
+  // Listede olmayan yemek: beş genel görselden biri (yemeğin adına göre hep aynısı)
+  const s = [...(names[0] || "")].reduce((a, c) => a + c.codePointAt(0), 0);
+  return `genel-${(s % 5) + 1}`;
+};
+
 const PHONE = "905557540363";
 const wa = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 const dayIndex = (d) => (d.getDay() + 6) % 7; // Pazartesi = 0
@@ -160,6 +191,8 @@ MENU.forEach((d, i) => {
   li.querySelector(".wk-day i").textContent = d.ku;
   li.querySelector(".wk-main").textContent = d.dishes[0];
   li.querySelector(".wk-sides").textContent = d.dishes.slice(1).map(lower).join(", ");
+  const img = dishImage(d.dishes);
+  if (img) { li.classList.add("has-img"); li.style.setProperty("--img", `url("assets/yemek/${img}.jpg")`); }
   const a = li.querySelector(".wk-book");
   if (i < todayIndex) {
     // Geçmiş gün: ayırtılamaz

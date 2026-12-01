@@ -506,3 +506,41 @@ h2 { line-height: 1.08; }
 .shelf .it-qty button { background: rgba(251, 247, 239, .92); border-color: rgba(91, 5, 7, .45); }
 .shelf .it-qty button:hover { background: var(--nar); }
 .shelf .it-qty output { background: rgba(251, 247, 239, .92); border-radius: 999px; padding: .1rem .2rem; }
+
+
+/* ══ Haftanın sofrası: yemeğin görseli satırın arkasında, soldan krem geçişle ══ */
+.week { border-top: 0; display: grid; gap: .7rem; }
+.wk { position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 16px; min-height: 6.6rem; padding: 1.2rem 1.5rem; background: var(--cream); }
+.wk.has-img { background: var(--cream) var(--img) right center / auto 210% no-repeat; }
+.wk.has-img::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, .96) 38%, rgba(243, 234, 218, .55) 58%, rgba(243, 234, 218, .14) 80%, rgba(243, 234, 218, .06) 100%); }
+.wk:hover { background-color: var(--cream); }
+.wk.is-today { margin: 0; min-height: 8.5rem; padding: 1.6rem 1.7rem; background-color: var(--nar); }
+.wk.is-today.has-img { background: var(--nar) var(--img) right center / auto 190% no-repeat; }
+.wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, .95) 38%, rgba(91, 5, 7, .55) 58%, rgba(91, 5, 7, .16) 80%, rgba(91, 5, 7, .06) 100%); }
+.wk.is-past { opacity: 1; }
+.wk.is-past.has-img { background-image: none; }
+.wk.is-past.has-img::before { display: none; }
+.wk.is-past > * { opacity: .45; }
+.wk-book { opacity: 1; background: rgba(251, 247, 239, .94); }
+.wk-past { background: none; }
+@media (max-width: 640px) {
+  .wk { padding: 1rem 1.1rem; min-height: 5.6rem; }
+  .wk.has-img { background-size: auto 150%; background-position: right -3rem center; }
+  .wk.has-img::before { background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, .93) 45%, rgba(243, 234, 218, .5) 75%, rgba(243, 234, 218, .25) 100%); }
+  .wk.is-today { padding: 1.3rem 1.2rem; }
+  .wk.is-today.has-img { background-size: auto 130%; background-position: right -3rem center; }
+  .wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, .93) 45%, rgba(91, 5, 7, .5) 75%, rgba(91, 5, 7, .25) 100%); }
+}
+
+
+/* Yemek satırı: görsel sağ %54'te, krem perde görselin sol kenarını tümüyle örter (çizgi kalmasın) */
+.wk.has-img, .wk.is-today.has-img { background-size: 54% auto; background-position: right center; }
+.wk.has-img::before { background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, 1) 46%, rgba(243, 234, 218, .82) 54%, rgba(243, 234, 218, .3) 70%, rgba(243, 234, 218, .06) 100%); }
+.wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 46%, rgba(91, 5, 7, .82) 54%, rgba(91, 5, 7, .32) 70%, rgba(91, 5, 7, .08) 100%); }
+@media (max-width: 640px) {
+  .wk.has-img, .wk.is-today.has-img { background-size: 72% auto; background-position: right center; }
+  .wk.has-img::before { background: linear-gradient(90deg, rgba(243, 234, 218, 1) 0%, rgba(243, 234, 218, 1) 28%, rgba(243, 234, 218, .88) 42%, rgba(243, 234, 218, .5) 72%, rgba(243, 234, 218, .28) 100%); }
+  .wk.is-today.has-img::before { background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 28%, rgba(91, 5, 7, .88) 42%, rgba(91, 5, 7, .5) 72%, rgba(91, 5, 7, .28) 100%); }
+}
+.shelf .it-price { background: rgba(251, 247, 239, .88); border-radius: 999px; padding: .15rem .6rem; }
