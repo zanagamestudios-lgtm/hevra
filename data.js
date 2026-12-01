@@ -59,7 +59,8 @@
     // Yönetim panelinden yüklenen yemek görselleri: { "yemek adı (küçük harf)": "yol" }. Kütüphaneden önce gelir.
     dishImages: {},
     // QR menü
-    qr: { dayPrice: "", note: "", showWeek: true, showProducts: false, sections: [] },
+    // Bölümler ÖRNEK listedir; gerçek liste gelince panelden düzeltilir.
+    qr: { dayPrice: "", note: "", showWeek: false, showProducts: false, sections: [{"title": "Çorbalar", "items": [{"name": "Mercimek çorbası", "desc": "", "price": ""}, {"name": "Lebeniye", "desc": "Yoğurtlu, nohutlu Urfa çorbası", "price": ""}]}, {"title": "Aperatifler", "items": [{"name": "Börek", "desc": "Peynirli ya da kıymalı", "price": ""}, {"name": "Kısır", "desc": "", "price": ""}, {"name": "Çiğ köfte", "desc": "Marul ve limonla", "price": ""}, {"name": "Yaprak sarma", "desc": "Zeytinyağlı", "price": ""}, {"name": "Patates kızartması", "desc": "", "price": ""}]}, {"title": "Kahvaltı", "items": [{"name": "Serpme kahvaltı", "desc": "Peynirler, zeytin, reçel, közlenmiş biber, yufka", "price": ""}, {"name": "Menemen", "desc": "", "price": ""}, {"name": "Sahanda yumurta", "desc": "", "price": ""}]}, {"title": "Tatlılar", "items": [{"name": "Şıllık", "desc": "Cevizli Urfa tatlısı", "price": ""}, {"name": "Sütlaç", "desc": "", "price": ""}, {"name": "Dilim pasta", "desc": "", "price": ""}]}, {"title": "Sıcak içecekler", "items": [{"name": "Çay", "desc": "", "price": ""}, {"name": "Menengiç kahvesi", "desc": "", "price": ""}, {"name": "Türk kahvesi", "desc": "", "price": ""}, {"name": "Mırra", "desc": "", "price": ""}, {"name": "Zahter çayı", "desc": "", "price": ""}]}, {"title": "Soğuk içecekler", "items": [{"name": "Ayran", "desc": "", "price": ""}, {"name": "Limonata", "desc": "Ev yapımı", "price": ""}, {"name": "Reyhan şerbeti", "desc": "", "price": ""}, {"name": "Şalgam", "desc": "", "price": ""}, {"name": "Su", "desc": "", "price": ""}]}] },
   };
 
   // Hazır yemek görseli kütüphanesi (assets/yemek/<dosya>.jpg)

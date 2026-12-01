@@ -121,7 +121,7 @@
 
   // ── QR menü ──
   function tabQr() {
-    const q = D.qr; q.showProducts = false; // QR menüde kiler ürünleri gösterilmez
+    const q = D.qr; q.showProducts = false; q.showWeek = false; // QR menüde kiler ürünleri gösterilmez
     const check = (label, keyName) => {
       const c = h("input", { type: "checkbox" }); c.checked = !!q[keyName];
       c.addEventListener("change", () => { q[keyName] = c.checked; changed(); });
@@ -129,12 +129,12 @@
     };
     const link = `${root}qrmenu/`;
     const out = [
-      h("p", { class: "adm-help" }, "QR menü, masadaki karekoddan açılan ayrı sayfadır. Günün yemeği haftalık menüden kendiliğinden gelir. Aşağıya içecek, tatlı gibi kendi bölümlerinizi ekleyebilirsiniz."),
+      h("p", { class: "adm-help" }, "QR menü, masadaki karekoddan açılan ayrı sayfadır ve o an oradaki müşteri içindir. Günün menüsü haftalık menüden kendiliğinden gelir. Aşağıda içecek, tatlı gibi bölümleri düzenleyebilirsiniz."),
       h("p", { class: "adm-help" }, "Sayfa: ", h("a", { href: link, target: "_blank", rel: "noopener" }, "QR menüyü aç")),
       h("section", { class: "adm-card" },
         field("Günün menüsü fiyatı (boş bırakılabilir)", input(q.dayPrice, (v) => (q.dayPrice = v), { placeholder: "Ör. 250 ₺" })),
         field("Sayfanın altına not (boş bırakılabilir)", input(q.note, (v) => (q.note = v), { placeholder: "Ör. Fiyatlara servis dahildir." })),
-        check("Haftanın menüsünü göster", "showWeek")),
+        null),
     ];
     q.sections.forEach((s, si) => {
       const rows = s.items.map((it, i) => h("div", { class: "adm-row three" },

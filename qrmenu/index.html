@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hevra · Menü</title>
-  <meta name="description" content="Hevra Kadın Kooperatifi menüsü: günün yemeği ve haftanın sofrası.">
+  <meta name="description" content="Hevra Kadın Kooperatifi menüsü: günün yemeği, içecekler ve tatlılar.">
   <meta name="theme-color" content="#3A0405">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
     h2::before { content: ""; width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex: none; }
 
     /* Bugün */
-    .today { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; background: var(--nar) var(--img) right center / 68% auto no-repeat; color: var(--paper); padding: 1.3rem 1.3rem 1.4rem; min-height: 11rem; }
+    .today { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; background: var(--nar) var(--img) right center / cover no-repeat; color: var(--paper); padding: 1.3rem 1.3rem 1.4rem; min-height: 11rem; }
     .today::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(91, 5, 7, 1) 0%, rgba(91, 5, 7, 1) 34%, rgba(91, 5, 7, .86) 52%, rgba(91, 5, 7, .5) 100%); }
     .today small { display: inline-block; background: var(--gold); color: #2A0203; font-weight: 700; font-size: .78rem; border-radius: 999px; padding: .1rem .7rem; }
     .today h1 { font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1.05; margin-top: .7rem; max-width: 11ch; }
@@ -84,7 +84,7 @@
     </footer>
   </div>
 
-  <script src="../data.js?v=2"></script>
+  <script src="../data.js?v=3"></script>
   <script>
   (async () => {
     const ROOT = "../";
@@ -113,7 +113,7 @@
     if (t && t.dishes && t.dishes.length) {
       const c = el("section", "today");
       c.style.setProperty("--img", `url("${Hevra.url(Hevra.dishImage(t.dishes, D), ROOT)}")`);
-      c.append(el("small", null, `Bugün, ${t.tr}`), el("h1", null, t.dishes[0]));
+      c.append(el("small", null, `Günün menüsü, ${t.tr}`), el("h1", null, t.dishes[0]));
       if (t.dishes.length > 1) c.append(el("p", null, `Yanında ${t.dishes.slice(1).map(lower).join(", ")}`));
       if (D.qr.dayPrice) c.append(el("b", null, D.qr.dayPrice));
       main.append(c);
@@ -125,18 +125,6 @@
       if (items.length) main.append(section(s.title, items));
     });
 
-    // Haftanın sofrası
-    if (D.qr.showWeek) {
-      const items = D.menu.filter((d) => d.dishes && d.dishes.length).map((d) => {
-        const li = el("li"); if (D.menu.indexOf(d) === ti) li.className = "now";
-        const f = el("span", "food n", d.dishes[0]);
-        if (d.dishes.length > 1) f.append(el("span", "d", d.dishes.slice(1).map(lower).join(", ")));
-        li.append(el("span", "day", d.tr), f);
-        return li;
-      });
-      if (items.length) main.append(section("Haftanın sofrası", items));
-    }
-
     if (D.qr.note) main.append(el("p", "note", D.qr.note));
 
     // Yönetim paneli: logoya art arda üç tıklama
@@ -146,7 +134,7 @@
       if (clicks < 3) return; clicks = 0;
       if (window.HevraAdmin) return window.HevraAdmin.open(ROOT);
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../admin.css?v=2"; document.head.append(css);
-      const js = document.createElement("script"); js.src = "../admin.js?v=4"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
+      const js = document.createElement("script"); js.src = "../admin.js?v=5"; js.onload = () => window.HevraAdmin.open(ROOT); document.body.append(js);
     });
   })();
   </script>
