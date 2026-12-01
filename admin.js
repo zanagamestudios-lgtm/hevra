@@ -155,6 +155,14 @@
   }
 
   // ── Yayınla ──
+  // Anahtar varsayılan olarak yalnızca bu sekmede tutulur; "hatırla" işaretlenirse cihazda saklanır.
+  function getToken() { try { return (sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || "").trim(); } catch (e) { return ""; } }
+  function setToken(v, remember) {
+    try {
+      sessionStorage.setItem(TOKEN_KEY, v);
+      if (remember && v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY);
+    } catch (e) {}
+  }
   const b64 = (str) => btoa(unescape(encodeURIComponent(str)));
   const slug = (s) => H.key(s).replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "gorsel";
   const fp = (dataUrl) => `${dataUrl.length}:${dataUrl.slice(-48)}`;
@@ -175,7 +183,7 @@
   }
 
   async function publish(log) {
-    const token = (localStorage.getItem(TOKEN_KEY) || "").trim();
+    const token = getToken();
     if (!token) throw new Error("Önce GitHub anahtarını girin.");
     D.uploaded = D.uploaded || {};
     const P = H.clone(D);
@@ -205,8 +213,10 @@
     const logEl = h("p", { class: "adm-log", role: "status" });
     const log = (m, kind) => { logEl.textContent = m; logEl.dataset.kind = kind || ""; };
     const tok = h("input", { type: "password", class: "adm-in", placeholder: "github_pat_…", autocomplete: "off", "aria-label": "GitHub anahtarı" });
-    tok.value = localStorage.getItem(TOKEN_KEY) || "";
-    tok.addEventListener("input", () => localStorage.setItem(TOKEN_KEY, tok.value.trim()));
+    tok.value = getToken();
+    const keep = h("input", { type: "checkbox" }); keep.checked = !!localStorage.getItem(TOKEN_KEY);
+    const store = () => setToken(tok.value.trim(), keep.checked);
+    tok.addEventListener("input", store); keep.addEventListener("change", store);
     const pub = btn("Yayınla", async () => {
       pub.disabled = true;
       try { await publish(log); log("Yayınlandı. Değişiklikler bir iki dakika içinde herkese görünür.", "ok"); status("Yayınlandı.", "ok"); }
@@ -216,8 +226,9 @@
     return [
       h("p", { class: "adm-help" }, "Yaptığınız değişiklikler şu an yalnızca bu cihazda görünüyor. Yayınla'ya basınca site deposuna yazılır ve herkes görür."),
       h("section", { class: "adm-card" },
-        field("GitHub anahtarı (yalnızca bu cihazda saklanır)", tok),
-        h("p", { class: "adm-help small" }, `Anahtar, ${H.REPO} deposuna yazma izni olan bir "fine-grained token" olmalı. Bir kez girilir.`),
+        field("GitHub anahtarı", tok),
+        h("label", { class: "adm-check" }, keep, "Bu cihazda hatırla (yalnızca kendi telefonunuzda işaretleyin)"),
+        h("p", { class: "adm-help small" }, `Anahtar, ${H.REPO} deposuna yazma izni olan bir "fine-grained token" olmalı. İşaretlemezseniz anahtar sekme kapanınca silinir.`),
         pub, logEl),
       h("section", { class: "adm-card" },
         h("h3", null, "Taslak"),
