@@ -59,8 +59,8 @@
     // Yönetim panelinden yüklenen yemek görselleri: { "yemek adı (küçük harf)": "yol" }. Kütüphaneden önce gelir.
     dishImages: {},
     // QR menü
-    // Bölümler ÖRNEK listedir; gerçek liste gelince panelden düzeltilir.
-    qr: { dayPrice: "", note: "", showWeek: false, showProducts: false, sections: [{"title": "Çorbalar", "items": [{"name": "Mercimek çorbası", "desc": "", "price": ""}, {"name": "Lebeniye", "desc": "Yoğurtlu, nohutlu Urfa çorbası", "price": ""}]}, {"title": "Aperatifler", "items": [{"name": "Börek", "desc": "Peynirli ya da kıymalı", "price": ""}, {"name": "Kısır", "desc": "", "price": ""}, {"name": "Çiğ köfte", "desc": "Marul ve limonla", "price": ""}, {"name": "Yaprak sarma", "desc": "Zeytinyağlı", "price": ""}, {"name": "Patates kızartması", "desc": "", "price": ""}]}, {"title": "Kahvaltı", "items": [{"name": "Serpme kahvaltı", "desc": "Peynirler, zeytin, reçel, közlenmiş biber, yufka", "price": ""}, {"name": "Menemen", "desc": "", "price": ""}, {"name": "Sahanda yumurta", "desc": "", "price": ""}]}, {"title": "Tatlılar", "items": [{"name": "Şıllık", "desc": "Cevizli Urfa tatlısı", "price": ""}, {"name": "Sütlaç", "desc": "", "price": ""}, {"name": "Dilim pasta", "desc": "", "price": ""}]}, {"title": "Sıcak içecekler", "items": [{"name": "Çay", "desc": "", "price": ""}, {"name": "Menengiç kahvesi", "desc": "", "price": ""}, {"name": "Türk kahvesi", "desc": "", "price": ""}, {"name": "Mırra", "desc": "", "price": ""}, {"name": "Zahter çayı", "desc": "", "price": ""}]}, {"title": "Soğuk içecekler", "items": [{"name": "Ayran", "desc": "", "price": ""}, {"name": "Limonata", "desc": "Ev yapımı", "price": ""}, {"name": "Reyhan şerbeti", "desc": "", "price": ""}, {"name": "Şalgam", "desc": "", "price": ""}, {"name": "Su", "desc": "", "price": ""}]}] },
+    // QR menü: müşteriden gelen liste (1 Aralık 2026). Panelden düzenlenir.
+    qr: { dayPrice: "400 ₺", note: "", showWeek: false, showProducts: false, sections: [{"title": "Kahvaltı", "items": [{"name": "Serpme kahvaltı", "desc": "", "price": "600 ₺"}]}, {"title": "Sıcak içecekler", "items": [{"name": "Çay", "desc": "", "price": "30 ₺"}, {"name": "Türk kahvesi", "desc": "", "price": "150 ₺"}, {"name": "Menengiç kahvesi", "desc": "", "price": "150 ₺"}, {"name": "Mırra", "desc": "", "price": "150 ₺"}, {"name": "Amerikano", "desc": "", "price": "150 ₺"}, {"name": "Latte", "desc": "", "price": "150 ₺"}, {"name": "French press", "desc": "", "price": "150 ₺"}, {"name": "Neskafe çeşitleri", "desc": "", "price": "100 ₺"}, {"name": "Salep", "desc": "", "price": "150 ₺"}, {"name": "Sıcak çikolata", "desc": "", "price": "150 ₺"}, {"name": "Kış çayı", "desc": "", "price": "150 ₺"}, {"name": "Bitki çayı", "desc": "Nane, limon, kekik ya da ıhlamur; bardak", "price": "30 ₺"}]}, {"title": "Soğuk içecekler", "items": [{"name": "Sıkma portakal suyu", "desc": "", "price": "150 ₺"}, {"name": "Gül şerbeti", "desc": "", "price": "150 ₺"}, {"name": "Maden suları", "desc": "", "price": "60 ₺"}, {"name": "Su", "desc": "", "price": "20 ₺"}]}] },
   };
 
   // Hazır yemek görseli kütüphanesi (assets/yemek/<dosya>.jpg)
@@ -82,6 +82,11 @@
     "çay": "cay", "menengiç kahvesi": "menengic-kahvesi", "türk kahvesi": "turk-kahvesi", "mırra": "mirra",
     "zahter çayı": "zahter-cayi", "ayran": "ayran", "limonata": "limonata", "reyhan şerbeti": "reyhan-serbeti",
     "şalgam": "salgam", "su": "su",
+    "amerikano": "amerikano", "americano": "amerikano", "latte": "latte", "neskafe": "neskafe", "neskafe çeşitleri": "neskafe",
+    "french press": "french-press", "salep": "salep", "sıcak çikolata": "sicak-cikolata", "kış çayı": "kis-cayi",
+    "bitki çayı": "bitki-cayi", "nane limon": "bitki-cayi", "ıhlamur": "bitki-cayi", "kekik çayı": "bitki-cayi",
+    "sıkma portakal suyu": "portakal-suyu", "portakal suyu": "portakal-suyu", "maden suyu": "maden-suyu", "maden suları": "maden-suyu",
+    "gül şerbeti": "gul-serbeti",
   };
 
   const key = (s) => String(s || "").toLocaleLowerCase("tr").trim();

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 3,
+ "updatedAt": 4,
  "products": [
   {
    "group": "Salça ve nar ekşisi",
@@ -205,93 +205,18 @@
  ],
  "dishImages": {},
  "qr": {
-  "dayPrice": "",
+  "dayPrice": "400 ₺",
   "note": "",
   "showWeek": false,
   "showProducts": false,
   "sections": [
    {
-    "title": "Çorbalar",
-    "items": [
-     {
-      "name": "Mercimek çorbası",
-      "desc": "",
-      "price": ""
-     },
-     {
-      "name": "Lebeniye",
-      "desc": "Yoğurtlu, nohutlu Urfa çorbası",
-      "price": ""
-     }
-    ]
-   },
-   {
-    "title": "Aperatifler",
-    "items": [
-     {
-      "name": "Börek",
-      "desc": "Peynirli ya da kıymalı",
-      "price": ""
-     },
-     {
-      "name": "Kısır",
-      "desc": "",
-      "price": ""
-     },
-     {
-      "name": "Çiğ köfte",
-      "desc": "Marul ve limonla",
-      "price": ""
-     },
-     {
-      "name": "Yaprak sarma",
-      "desc": "Zeytinyağlı",
-      "price": ""
-     },
-     {
-      "name": "Patates kızartması",
-      "desc": "",
-      "price": ""
-     }
-    ]
-   },
-   {
     "title": "Kahvaltı",
     "items": [
      {
       "name": "Serpme kahvaltı",
-      "desc": "Peynirler, zeytin, reçel, közlenmiş biber, yufka",
-      "price": ""
-     },
-     {
-      "name": "Menemen",
       "desc": "",
-      "price": ""
-     },
-     {
-      "name": "Sahanda yumurta",
-      "desc": "",
-      "price": ""
-     }
-    ]
-   },
-   {
-    "title": "Tatlılar",
-    "items": [
-     {
-      "name": "Şıllık",
-      "desc": "Cevizli Urfa tatlısı",
-      "price": ""
-     },
-     {
-      "name": "Sütlaç",
-      "desc": "",
-      "price": ""
-     },
-     {
-      "name": "Dilim pasta",
-      "desc": "",
-      "price": ""
+      "price": "600 ₺"
      }
     ]
    },
@@ -301,27 +226,62 @@
      {
       "name": "Çay",
       "desc": "",
-      "price": ""
-     },
-     {
-      "name": "Menengiç kahvesi",
-      "desc": "",
-      "price": ""
+      "price": "30 ₺"
      },
      {
       "name": "Türk kahvesi",
       "desc": "",
-      "price": ""
+      "price": "150 ₺"
+     },
+     {
+      "name": "Menengiç kahvesi",
+      "desc": "",
+      "price": "150 ₺"
      },
      {
       "name": "Mırra",
       "desc": "",
-      "price": ""
+      "price": "150 ₺"
      },
      {
-      "name": "Zahter çayı",
+      "name": "Amerikano",
       "desc": "",
-      "price": ""
+      "price": "150 ₺"
+     },
+     {
+      "name": "Latte",
+      "desc": "",
+      "price": "150 ₺"
+     },
+     {
+      "name": "French press",
+      "desc": "",
+      "price": "150 ₺"
+     },
+     {
+      "name": "Neskafe çeşitleri",
+      "desc": "",
+      "price": "100 ₺"
+     },
+     {
+      "name": "Salep",
+      "desc": "",
+      "price": "150 ₺"
+     },
+     {
+      "name": "Sıcak çikolata",
+      "desc": "",
+      "price": "150 ₺"
+     },
+     {
+      "name": "Kış çayı",
+      "desc": "",
+      "price": "150 ₺"
+     },
+     {
+      "name": "Bitki çayı",
+      "desc": "Nane, limon, kekik ya da ıhlamur; bardak",
+      "price": "30 ₺"
      }
     ]
    },
@@ -329,29 +289,24 @@
     "title": "Soğuk içecekler",
     "items": [
      {
-      "name": "Ayran",
+      "name": "Sıkma portakal suyu",
       "desc": "",
-      "price": ""
+      "price": "150 ₺"
      },
      {
-      "name": "Limonata",
-      "desc": "Ev yapımı",
-      "price": ""
+      "name": "Gül şerbeti",
+      "desc": "",
+      "price": "150 ₺"
      },
      {
-      "name": "Reyhan şerbeti",
+      "name": "Maden suları",
       "desc": "",
-      "price": ""
-     },
-     {
-      "name": "Şalgam",
-      "desc": "",
-      "price": ""
+      "price": "60 ₺"
      },
      {
       "name": "Su",
       "desc": "",
-      "price": ""
+      "price": "20 ₺"
      }
     ]
    }
